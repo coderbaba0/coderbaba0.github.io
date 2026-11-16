@@ -26,7 +26,7 @@ Each of the 14 pages uses the same accessible sun/moon icon button. The chosen t
 
 ## Release download buttons
 
-Android: https://github.com/coderbaba0/nearmitra/releases/download/v1.0.3/NearMitra-Android-1.0.3.apk
+Android: https://github.com/coderbaba0/nearmitra/releases/download/v1.0.4/NearMitra-Android-1.0.4.apk
 
 Windows: https://github.com/coderbaba0/nearmitra/releases/download/v2.1.23/NearMitra_Setup_2.1.23_x64.exe
 
