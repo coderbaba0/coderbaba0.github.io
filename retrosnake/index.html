@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#060a09" />
-  <title>Retro Snake: Serpent Odyssey — 2.5D Offline Arcade Game by FlutterFever</title>
-  <meta name="description" content="Play Retro Snake: Serpent Odyssey on Android. Explore 6 living worlds, 30 campaign levels, 12 unlockable serpent heroes, custom skins, ghost racing, and offline 2.5D arcade action with zero ads." />
+  <meta name="theme-color" content="#050807" />
+  <title>Retro Snake: Serpent Odyssey — Offline 2.5D Arcade Snake Game for Android</title>
+  <meta name="description" content="Download Retro Snake: Serpent Odyssey on Android. 100% offline 2.5D arcade snake game with 6 living worlds, 30 handcrafted levels, 12 unlockable serpent dragons, ghost racing, and zero ads." />
+  <meta name="keywords" content="Retro Snake, Serpent Odyssey, offline snake game android, 2.5D arcade snake game, no ads snake game, classic 1997 snake reborn, dragon snake android game, ghost replay snake, Google Play offline game, FlutterFever" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="author" content="FlutterFever" />
   <link rel="canonical" href="https://coderbaba0.github.io/retrosnake/" />
@@ -15,14 +16,14 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Retro Snake: Serpent Odyssey" />
-  <meta property="og:title" content="Retro Snake: Serpent Odyssey — 2.5D Arcade Reborn" />
-  <meta property="og:description" content="30 handcrafted levels across 6 worlds, 12 unique serpents, live render styles, ghost runs, and 100% offline ad-free gameplay." />
+  <meta property="og:title" content="Retro Snake: Serpent Odyssey — 2.5D Offline Arcade Game" />
+  <meta property="og:description" content="30 levels across 6 living worlds, 12 unlockable dragons, ghost replays, and zero ads on Android." />
   <meta property="og:url" content="https://coderbaba0.github.io/retrosnake/" />
   <meta property="og:image" content="https://coderbaba0.github.io/retrosnake/assets/images/01-retro-snake-reborn-dragon.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Retro Snake: Serpent Odyssey" />
-  <meta name="twitter:description" content="Classic 1997 meets 2.5D arcade evolution. Unlock 12 serpents across 30 levels and 6 worlds." />
+  <meta name="twitter:title" content="Retro Snake: Serpent Odyssey — 2.5D Arcade Game" />
+  <meta name="twitter:description" content="Play offline across 6 worlds, 30 stages, and 12 serpent heroes with zero ads." />
   <meta name="twitter:image" content="https://coderbaba0.github.io/retrosnake/assets/images/01-retro-snake-reborn-dragon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,8 +40,9 @@
     "applicationCategory": "Game",
     "gamePlatform": "Android",
     "operatingSystem": "Android 8.0 or later",
-    "genre": ["Arcade", "Retro", "Action"],
+    "genre": ["Arcade", "Retro", "Action", "Offline Game"],
     "playMode": "SinglePlayer",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -58,13 +60,13 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
   <canvas id="bg-particles" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="index.html">
-        <img src="assets/images/hero_snake_cutout.png" alt="Retro Snake Emblem" />
+        <img src="assets/images/hero_snake_cutout.png" alt="Retro Snake Dragon Icon" />
         <span>RETRO <span class="accent">SNAKE</span></span>
       </a>
       <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle Menu">
@@ -72,14 +74,23 @@
       </button>
       <nav id="main-nav" class="nav-links" aria-label="Main Navigation">
         <a href="index.html" aria-current="page">Overview</a>
-        <a href="worlds.html">Worlds &amp; Levels</a>
+        <a href="worlds.html">Worlds</a>
         <a href="serpents.html">12 Serpents</a>
-        <a href="modes.html">Modes &amp; Controls</a>
-        <a href="screenshots.html">Screenshots</a>
+        <a href="modes.html">Modes</a>
+        <a href="screenshots.html">Gallery</a>
+        <a href="upcoming.html">AI Lab</a>
         <a href="faq.html">FAQ</a>
-        <a href="privacy.html">Privacy Policy</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
-      <a class="nav-cta desktop-only" href="download.html">Get the App</a>
+      <a class="nav-cta desktop-only" href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#00d2ff" d="M3.6 2.1c-.3.3-.5.8-.5 1.4v17c0 .6.2 1.1.5 1.4l.1.1 9.5-9.5v-.2L3.7 2l-.1.1z"/>
+          <path fill="#00f076" d="M16.4 15.6l-3.2-3.2v-.2l3.2-3.2.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1.1z"/>
+          <path fill="#ff3a44" d="M16.5 15.5l-3.3-3.3-9.6 9.6c.4.4 1 .4 1.7 0l11.2-6.3z"/>
+          <path fill="#ffc900" d="M16.5 8.5L5.3 2.2c-.7-.4-1.3-.4-1.7 0l9.6 9.6 3.3-3.3z"/>
+        </svg>
+        Google Play
+      </a>
     </div>
   </header>
 
@@ -87,70 +98,133 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow"><span class="dot"></span> 2.5D Arcade Evolution · Android Release</p>
-          <h1>Classic Arcade.<br /><span class="grad-text">Serpent Odyssey.</span></h1>
+          <p class="eyebrow"><span class="dot"></span> 2.5D Offline Arcade · Android</p>
+          <h1>Classic Snake.<br /><span class="grad-text">Reborn in 2.5D.</span></h1>
           <p class="lead">
-            Experience classic 1997 snake reborn with living 2.5D tilemap worlds, animated hazards, wrap portals,
-            12 unlockable serpent heroes, live render modes, and Personal Best Ghost racing. 100% offline with zero ads.
+            Race through 6 living worlds, unlock 12 dragon serpents, and outrun your own Ghost replay &mdash; completely offline with zero ads.
           </p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="download.html">Download for Android</a>
-            <a class="btn btn-secondary" href="worlds.html">Explore 30 Levels</a>
-            <a class="btn btn-ghost" href="screenshots.html">View Screenshots</a>
-          </div>
-          <div class="pill-strip">
-            <span class="badge venom">100% Offline Play</span>
-            <span class="badge cyan">Zero Ads &amp; Zero Tracking</span>
-            <span class="badge gold">30 Campaign Stages</span>
-            <span class="badge violet">60–120 FPS Smooth</span>
+            <a class="btn btn-playstore" href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#00d2ff" d="M3.6 2.1c-.3.3-.5.8-.5 1.4v17c0 .6.2 1.1.5 1.4l.1.1 9.5-9.5v-.2L3.7 2l-.1.1z"/>
+                <path fill="#00f076" d="M16.4 15.6l-3.2-3.2v-.2l3.2-3.2.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1.1z"/>
+                <path fill="#ff3a44" d="M16.5 15.5l-3.3-3.3-9.6 9.6c.4.4 1 .4 1.7 0l11.2-6.3z"/>
+                <path fill="#ffc900" d="M16.5 8.5L5.3 2.2c-.7-.4-1.3-.4-1.7 0l9.6 9.6 3.3-3.3z"/>
+              </svg>
+              Download on Google Play
+            </a>
+            <a class="btn btn-secondary" href="upcoming.html">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="anim-spin" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke-dasharray="14 6"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              AI Lab &amp; Upcoming
+            </a>
           </div>
           <div class="hero-stats">
             <div class="stat-card">
-              <span class="num">6</span>
+              <span class="num" data-count="6">6</span>
               <span class="lbl">Living Worlds</span>
             </div>
             <div class="stat-card">
-              <span class="num">30</span>
-              <span class="lbl">Handcrafted Levels</span>
+              <span class="num" data-count="30">30</span>
+              <span class="lbl">Arcade Levels</span>
             </div>
             <div class="stat-card">
-              <span class="num">12</span>
-              <span class="lbl">Serpent Heroes</span>
+              <span class="num" data-count="12">12</span>
+              <span class="lbl">Dragon Serpents</span>
             </div>
             <div class="stat-card">
-              <span class="num">6</span>
-              <span class="lbl">Playable Modes</span>
+              <span class="num" data-count="0">0</span>
+              <span class="lbl">Ads &amp; Trackers</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-panel">
-          <div class="hero-showcase">
-            <img class="shot" src="assets/images/01-retro-snake-reborn-dragon.png" alt="Retro Snake Home Dashboard"
-                 data-lightbox-src="assets/images/01-retro-snake-reborn-dragon.png"
-                 data-lightbox-caption="Retro Snake Reborn — Home Command Deck" />
-            <img class="shot" src="assets/images/02-eat-grow-survive-dragon.png" alt="Retro Snake 2.5D Arena Gameplay"
-                 data-lightbox-src="assets/images/02-eat-grow-survive-dragon.png"
-                 data-lightbox-caption="Eat. Grow. Survive. — 2.5D Living Biome" />
-          </div>
-          <div class="hero-mascot">
-            <img src="assets/images/hero_snake_cutout.png" alt="Emerald Guardian Mascot" />
-            <div>
-              <strong>Built for Mobile Precision</strong>
-              <p style="margin:2px 0 0; font-size:0.86rem; color:var(--muted);">
-                Switch instantly between Swipe, Floating Analog Joystick, Left/Right D-Pad, or Tap controls. Package: <code>com.flutterfever.retro_snake</code>
-              </p>
+        <!-- Realistic Titanium Android Device with Live Fire Embers & Auto-Playing Gameplay Reel -->
+        <div class="device-stage" data-device-reel>
+          <div class="fire-aura" aria-hidden="true"></div>
+          <canvas id="device-fire" aria-hidden="true"></canvas>
+
+          <div class="phone-rig">
+            <div class="phone-bezel">
+              <div class="phone-punch" aria-hidden="true"></div>
+              <div class="phone-screen" title="Click screen to zoom preview">
+                <div class="reel-slide active" data-caption="01 — Classic 1997 Reborn in 2.5D">
+                  <img src="assets/images/01-retro-snake-reborn-dragon.png" alt="Retro Snake Command Home" />
+                  <div class="reel-hud">
+                    <div><strong>01 &middot; REBORN</strong><span>2.5D Command Deck</span></div>
+                    <span class="badge venom" style="font-size:0.64rem; padding:3px 8px;">LIVE</span>
+                  </div>
+                </div>
+                <div class="reel-slide" data-caption="02 — Eat, Grow &amp; Survive Hazards">
+                  <img src="assets/images/02-eat-grow-survive-dragon.png" alt="Eat Grow Survive Gameplay" />
+                  <div class="reel-hud">
+                    <div><strong>02 &middot; SURVIVE</strong><span>Real-Time Arena Action</span></div>
+                    <span class="badge gold" style="font-size:0.64rem; padding:3px 8px;">COMBO</span>
+                  </div>
+                </div>
+                <div class="reel-slide" data-caption="03 — 30 Levels &amp; 6 Living Worlds">
+                  <img src="assets/images/03-30-levels-7-worlds-dragon.png" alt="30 Campaign Levels Map" />
+                  <div class="reel-hud">
+                    <div><strong>03 &middot; CAMPAIGN</strong><span>6 Worlds &middot; 90 Stars</span></div>
+                    <span class="badge cyan" style="font-size:0.64rem; padding:3px 8px;">30 LV</span>
+                  </div>
+                </div>
+                <div class="reel-slide" data-caption="04 — Evolve From 1997 Pixel to Dragon">
+                  <img src="assets/images/04-pixel-to-dragon-dragon.png" alt="Pixel to Dragon Evolution" />
+                  <div class="reel-hud">
+                    <div><strong>04 &middot; EVOLUTION</strong><span>Pixel to Celestial Dragon</span></div>
+                    <span class="badge violet" style="font-size:0.64rem; padding:3px 8px;">EVOLVE</span>
+                  </div>
+                </div>
+                <div class="reel-slide" data-caption="05 — Unlock 12 Distinct Serpents">
+                  <img src="assets/images/05-unlock-12-snakes-dragon.png" alt="Serpent Studio 12 Heroes" />
+                  <div class="reel-hud">
+                    <div><strong>05 &middot; STUDIO</strong><span>12 Collectible Serpents</span></div>
+                    <span class="badge venom" style="font-size:0.64rem; padding:3px 8px;">12 HEROES</span>
+                  </div>
+                </div>
+                <div class="reel-slide" data-caption="06 — Ghost Replay Racing &amp; Best Runs">
+                  <img src="assets/images/06-beat-your-best-run-dragon.png" alt="Ghost Replay Best Run" />
+                  <div class="reel-hud">
+                    <div><strong>06 &middot; GHOST RACE</strong><span>Beat Your Best Replay</span></div>
+                    <span class="badge crimson" style="font-size:0.64rem; padding:3px 8px;">REPLAY</span>
+                  </div>
+                </div>
+                <div class="reel-slide" data-caption="07 — Custom Controls, Speed &amp; Haptics">
+                  <img src="assets/images/07-level-up-your-snake-dragon.png" alt="Upgrade Controls and Speed" />
+                  <div class="reel-hud">
+                    <div><strong>07 &middot; TUNING</strong><span>Pro Controls &amp; FPS</span></div>
+                    <span class="badge cyan" style="font-size:0.64rem; padding:3px 8px;">60-120 FPS</span>
+                  </div>
+                </div>
+              </div>
             </div>
+            <img class="phone-mascot-badge" src="assets/images/hero_snake_cutout.png" alt="Emerald Dragon Emblem" />
+          </div>
+
+          <div class="reel-controls">
+            <button class="reel-btn" data-reel-prev type="button" aria-label="Previous screenshot">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="reel-dots" aria-label="Screenshot selector"></div>
+            <button class="reel-btn" data-reel-toggle type="button" aria-pressed="true" aria-label="Pause showcase">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button class="reel-btn" data-reel-next type="button" aria-label="Next screenshot">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-reveal>
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="eyebrow"><span class="dot"></span> 6 Living Biomes · Levels 1 to 30</p>
+            <p class="eyebrow"><span class="dot"></span> 6 Living Biomes &middot; Levels 1 to 30</p>
             <h2>Conquer Every World</h2>
           </div>
           <a class="btn btn-secondary" href="worlds.html">See All 30 Levels</a>
@@ -160,90 +234,89 @@
           <article class="card card-banner">
             <div class="art">
               <img src="assets/images/world_valley.jpg" alt="World 1 Green Valley" loading="lazy" />
-              <span class="world-tag" style="color:var(--venom);">WORLD 1 · LV 1–5</span>
+              <span class="world-tag" style="color:var(--venom);">WORLD 1 &middot; LV 1–5</span>
             </div>
             <div class="body">
               <h3>Green Valley</h3>
-              <p>Lush canopy overhangs, firefly glades, mossy ruins, and clean movement fundamentals.</p>
+              <p>Lush canopy glades, mossy ruins, and clean arcade speed tuning.</p>
             </div>
           </article>
 
           <article class="card card-banner">
             <div class="art">
               <img src="assets/images/world_desert.jpg" alt="World 2 Desert Ruins" loading="lazy" />
-              <span class="world-tag" style="color:var(--gold);">WORLD 2 · LV 6–10</span>
+              <span class="world-tag" style="color:var(--gold);">WORLD 2 &middot; LV 6–10</span>
             </div>
             <div class="body">
               <h3>Desert Ruins</h3>
-              <p>Sun-baked stone temples introducing timed fruit, toxic poison bait, and patrolling guardians.</p>
+              <p>Sun-baked temples with timed bait, poison traps, and guardians.</p>
             </div>
           </article>
 
           <article class="card card-banner">
             <div class="art">
               <img src="assets/images/world_frozen.jpg" alt="World 3 Frozen Kingdom" loading="lazy" />
-              <span class="world-tag" style="color:var(--cyan);">WORLD 3 · LV 11–15</span>
+              <span class="world-tag" style="color:var(--cyan);">WORLD 3 &middot; LV 11–15</span>
             </div>
             <div class="body">
               <h3>Frozen Kingdom</h3>
-              <p>Glacial crystal caverns featuring move-budget puzzles, speed rushes, and forbidden repeat rules.</p>
+              <p>Crystal caverns built for strict move-budget tactical puzzles.</p>
             </div>
           </article>
 
           <article class="card card-banner">
             <div class="art">
               <img src="assets/images/world_cyber.jpg" alt="World 4 Cyber City" loading="lazy" />
-              <span class="world-tag" style="color:#c77dff;">WORLD 4 · LV 16–20</span>
+              <span class="world-tag" style="color:#c77dff;">WORLD 4 &middot; LV 16–20</span>
             </div>
             <div class="body">
               <h3>Cyber City</h3>
-              <p>High-voltage neon conduits, twin warp portals, patrol drones, and strict sequence gates.</p>
+              <p>Neon conduits, twin warp portals, patrol drones, and laser gates.</p>
             </div>
           </article>
 
           <article class="card card-banner">
             <div class="art">
               <img src="assets/images/world_inferno.jpg" alt="World 5 Inferno" loading="lazy" />
-              <span class="world-tag" style="color:var(--crimson);">WORLD 5 · LV 21–25</span>
+              <span class="world-tag" style="color:var(--crimson);">WORLD 5 &middot; LV 21–25</span>
             </div>
             <div class="body">
               <h3>Inferno</h3>
-              <p>Volcanic magma vents, ash labyrinths, timed eruptions, and burning hazard edges.</p>
+              <p>Volcanic magma vents, ash labyrinths, and timed fire borders.</p>
             </div>
           </article>
 
           <article class="card card-banner">
             <div class="art">
               <img src="assets/images/world_cosmic.jpg" alt="World 6 Cosmic Arena" loading="lazy" />
-              <span class="world-tag" style="color:var(--sky);">WORLD 6 · LV 26–30</span>
+              <span class="world-tag" style="color:var(--sky);">WORLD 6 &middot; LV 26–30</span>
             </div>
             <div class="body">
               <h3>Cosmic Arena</h3>
-              <p>Zero-gravity deep-space orbits, wormhole warps, star alignments, and the Grandmaster 30th trial.</p>
+              <p>Zero-gravity orbits, dual wormholes, and the Grandmaster trial.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-reveal>
       <div class="container split">
         <div>
           <p class="eyebrow"><span class="dot"></span> Serpent Studio</p>
           <h2>From 1997 Pixel to Celestial Dragon</h2>
           <p class="lead">
-            Customize every aspect of your serpent in Serpent Studio. Claim free daily coins from the Daily Vault,
-            unlock 12 distinct heroes, recolor coats, and switch render engines live even mid-match.
+            Claim Daily Vault coins, unlock 12 unique serpents, and switch between 4 live rendering styles even mid-match.
           </p>
           <ul class="check-list">
-            <li><span class="check-dot"></span><span><strong>12 Distinct Characters:</strong> From monochrome <em>Classic Pixel</em> to <em>Thunder Dragon</em> and <em>Celestial Dragon</em>.</span></li>
-            <li><span class="check-dot"></span><span><strong>4 Live Render Styles:</strong> Switch seamlessly between 3D Smooth, Neon Tube, Classic Pixel, and Minimal.</span></li>
-            <li><span class="check-dot"></span><span><strong>3 Movement Physics:</strong> Tune Realistic Slither sine motion, Medium fluidity, or classic snap grid movement.</span></li>
+            <li><span class="check-dot"></span><span><strong>12 Heroes:</strong> Classic Pixel, Golden Pharaoh, Inferno Viper, Cyber Predator, Celestial Dragon &amp; more.</span></li>
+            <li><span class="check-dot"></span><span><strong>4 Render Modes:</strong> 3D Smooth, Neon Tube, Classic Pixel, and Minimal.</span></li>
+            <li><span class="check-dot"></span><span><strong>3 Physics Profiles:</strong> Realistic Slither sine motion, Medium, or Crisp Grid Snap.</span></li>
           </ul>
           <a class="btn btn-primary" href="serpents.html">Browse All 12 Serpents</a>
         </div>
         <div class="grid-2">
-          <img src="assets/images/04-pixel-to-dragon-dragon.png" alt="Pixel to Dragon Character Roster" class="shot-card"
+          <img src="assets/images/04-pixel-to-dragon-dragon.png" alt="Pixel to Dragon Roster" class="shot-card"
                data-lightbox-src="assets/images/04-pixel-to-dragon-dragon.png"
                data-lightbox-caption="Serpent Studio — Pixel to Dragon Roster" loading="lazy" />
           <img src="assets/images/05-unlock-12-snakes-dragon.png" alt="Unlock 12 Snakes Studio Preview" class="shot-card"
@@ -253,49 +326,69 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-reveal>
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="eyebrow"><span class="dot"></span> Precision Gameplay</p>
-            <h2>Built Like an Esports Console</h2>
+            <p class="eyebrow"><span class="dot"></span> Console-Grade Engine</p>
+            <h2>Built for High-Speed Mastery</h2>
           </div>
-          <a class="btn btn-secondary" href="modes.html">Explore Modes &amp; Controls</a>
+          <a class="btn btn-secondary" href="modes.html">All Modes &amp; Controls</a>
         </div>
         <div class="grid-4">
           <article class="card">
-            <h3>Ghost Replay Racing</h3>
-            <p>Every campaign personal best saves a deterministic replay so you can race your own translucent Ghost run.</p>
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Ghost Replays</h3>
+            <p>Every campaign personal best saves locally so you can race your translucent Ghost.</p>
           </article>
           <article class="card">
-            <h3>4 Pro Control Types</h3>
-            <p>Choose Swipe with sensitivity tuning, Floating Analog Joystick, resizable D-Pad, or instant Tap Zones.</p>
+            <div class="card-icon cyan">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 12h4M9 10v4M15 11h.01M17 13h.01"/></svg>
+            </div>
+            <h3>4 Pro Controls</h3>
+            <p>Swipe, Floating Analog Joystick, resizable D-Pad, or instant Tap Zones.</p>
           </article>
           <article class="card">
-            <h3>Save &amp; Resume Anytime</h3>
-            <p>Pause mid-level or exit safely — your exact board state checkpoints locally so no progress is ever lost.</p>
+            <div class="card-icon ember">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 11-12 0c0-3 1.5-5.5 3.5-7.5 0 2 1 3 2.5 3C11 6.5 11.5 4.5 12 2z"/></svg>
+            </div>
+            <h3>Save Anytime</h3>
+            <p>Exit safely mid-stage &mdash; your exact board coordinates checkpoint locally.</p>
           </article>
           <article class="card">
-            <h3>Pure Local Privacy</h3>
-            <p>No forced login, no analytics trackers, and zero third-party ad networks. Read our full <a href="privacy.html" style="color:var(--venom); text-decoration:underline;">Privacy Policy</a>.</p>
+            <div class="card-icon violet">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Zero Tracking</h3>
+            <p>100% offline arcade with no ads. Review our <a href="privacy.html" style="color:var(--venom); text-decoration:underline;">Privacy Policy</a>.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-reveal>
       <div class="container">
         <div class="cta-banner">
           <div>
-            <p class="eyebrow"><span class="dot"></span> Ready for Android</p>
-            <h2>Start Your Serpent Odyssey Today</h2>
+            <p class="eyebrow"><span class="dot"></span> Next Evolution &middot; AI Lab</p>
+            <h2>Preview Upcoming AI Duel &amp; Neural Coach Features</h2>
             <p class="lead" style="margin-bottom:0;">
-              Free to play offline. 30 levels, 6 modes, 12 serpents, and zero ads.
+              Explore our v1.1+ AI roadmap: autonomous rival bots, procedural arenas, and live path coaching.
             </p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="download.html">Get Retro Snake</a>
-            <a class="btn btn-ghost" href="privacy.html">Privacy Policy</a>
+            <a class="btn btn-primary" href="upcoming.html">Open AI Lab Preview</a>
+            <a class="btn btn-playstore" href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#00d2ff" d="M3.6 2.1c-.3.3-.5.8-.5 1.4v17c0 .6.2 1.1.5 1.4l.1.1 9.5-9.5v-.2L3.7 2l-.1.1z"/>
+                <path fill="#00f076" d="M16.4 15.6l-3.2-3.2v-.2l3.2-3.2.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1.1z"/>
+                <path fill="#ff3a44" d="M16.5 15.5l-3.3-3.3-9.6 9.6c.4.4 1 .4 1.7 0l11.2-6.3z"/>
+                <path fill="#ffc900" d="M16.5 8.5L5.3 2.2c-.7-.4-1.3-.4-1.7 0l9.6 9.6 3.3-3.3z"/>
+              </svg>
+              Google Play
+            </a>
           </div>
         </div>
       </div>
@@ -325,19 +418,21 @@
         <div class="footer-col">
           <h4>Showcase</h4>
           <a href="screenshots.html">Screenshot Gallery</a>
-          <a href="download.html">Android Download &amp; Specs</a>
-          <a href="faq.html">Player Guide &amp; FAQ</a>
+          <a href="upcoming.html">AI Lab &amp; Upcoming</a>
+          <a href="download.html">Android Specs</a>
+          <a href="faq.html">Player FAQ</a>
         </div>
         <div class="footer-col">
-          <h4>Legal &amp; Support</h4>
+          <h4>Legal &amp; Play Store</h4>
           <a href="privacy.html">Privacy Policy</a>
+          <a href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer">Open on Google Play</a>
           <a href="mailto:theflutterfever@gmail.com">theflutterfever@gmail.com</a>
           <a href="sitemap.xml">XML Sitemap</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Retro Snake: Serpent Odyssey · FlutterFever</span>
-        <span>Offline Arcade · Zero Ads · Zero Data Collection</span>
+        <span>Retro Snake: Serpent Odyssey &middot; FlutterFever</span>
+        <span>Offline Arcade &middot; Zero Ads &middot; Zero Data Collection</span>
       </div>
     </div>
   </footer>

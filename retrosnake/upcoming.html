@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#050807" />
+  <title>AI Arcade Lab &amp; Upcoming Features Roadmap — Retro Snake: Serpent Odyssey</title>
+  <meta name="description" content="Explore upcoming AI-powered updates in Retro Snake: autonomous AI Rival Serpent duels, generative arena layouts, Neural Ghost Coach analytics, and seasonal boss events." />
+  <meta name="keywords" content="AI snake game android, AI bot opponent snake, upcoming arcade game features, procedural snake levels, neural ghost replay coach, Retro Snake roadmap, offline AI mobile game" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="author" content="FlutterFever" />
+  <link rel="canonical" href="https://coderbaba0.github.io/retrosnake/upcoming.html" />
+  <link rel="icon" type="image/png" href="assets/images/hero_snake_cutout.png" />
+  <link rel="apple-touch-icon" href="assets/images/hero_snake_cutout.png" />
+  <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Retro Snake: Serpent Odyssey" />
+  <meta property="og:title" content="AI Lab &amp; Upcoming Roadmap — Retro Snake: Serpent Odyssey" />
+  <meta property="og:description" content="Preview next-gen AI Rival duels, adaptive level generation, and post-match route analysis coming in future updates." />
+  <meta property="og:url" content="https://coderbaba0.github.io/retrosnake/upcoming.html" />
+  <meta property="og:image" content="https://coderbaba0.github.io/retrosnake/assets/images/world_cyber.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/images/hero_snake_cutout.png" alt="Retro Snake Dragon Icon" />
+        <span>RETRO <span class="accent">SNAKE</span></span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav id="main-nav" class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Overview</a>
+        <a href="worlds.html">Worlds</a>
+        <a href="serpents.html">12 Serpents</a>
+        <a href="modes.html">Modes</a>
+        <a href="screenshots.html">Gallery</a>
+        <a href="upcoming.html" aria-current="page">AI Lab</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <a class="nav-cta desktop-only" href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#00d2ff" d="M3.6 2.1c-.3.3-.5.8-.5 1.4v17c0 .6.2 1.1.5 1.4l.1.1 9.5-9.5v-.2L3.7 2l-.1.1z"/>
+          <path fill="#00f076" d="M16.4 15.6l-3.2-3.2v-.2l3.2-3.2.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1.1z"/>
+          <path fill="#ff3a44" d="M16.5 15.5l-3.3-3.3-9.6 9.6c.4.4 1 .4 1.7 0l11.2-6.3z"/>
+          <path fill="#ffc900" d="M16.5 8.5L5.3 2.2c-.7-.4-1.3-.4-1.7 0l9.6 9.6 3.3-3.3z"/>
+        </svg>
+        Google Play
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Upcoming Roadmap &middot; v1.1+ Concept Lab</p>
+          <h1>Next-Gen <span class="grad-text">AI Arcade</span><br />Features</h1>
+          <p class="lead">
+            While current release v1.0 delivers 30 handcrafted levels and 100% offline play, our upcoming roadmap brings on-device AI opponents, smart procedural stages, and route coaching without violating offline privacy.
+          </p>
+          <div class="pill-strip">
+            <span class="badge violet">In Development &middot; Future Updates</span>
+            <span class="badge cyan">100% On-Device AI</span>
+            <span class="badge venom">Zero Cloud Tracking</span>
+          </div>
+        </div>
+
+        <div class="ai-arena-shell">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-family:var(--font-display); font-size:0.84rem; color:var(--venom);">LIVE CONCEPT SIMULATION &middot; AI DUEL</strong>
+            <span class="badge crimson" style="font-size:0.68rem;">BOT vs SEEKER</span>
+          </div>
+          <canvas id="ai-preview-canvas" aria-label="Autonomous two-snake pathfinding simulation"></canvas>
+          <p style="font-size:0.8rem; color:var(--muted); margin:10px 0 0;">
+            Real-time HTML5 browser preview demonstrating autonomous heuristic intercept vs. orb seeking planned for Upcoming AI Duel Mode.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-reveal>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow"><span class="dot"></span> Planned AI Modules</p>
+            <h2>4 AI Innovations on the Horizon</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-icon violet">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="anim-spin"><circle cx="12" cy="12" r="9" stroke-dasharray="10 5"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <h3 style="margin:0;">1. Adaptive AI Rival Serpents</h3>
+              <span class="badge violet">Phase 1 &middot; Planned</span>
+            </div>
+            <p>
+              Head-to-head offline duels against smart pathfinding AI serpents that predict your turn trajectory, race for Magnet/Shield pickups, and adapt difficulty smoothly as your streak climbs.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon cyan">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <h3 style="margin:0;">2. AI Procedural Maze Architect</h3>
+              <span class="badge cyan">Phase 2 &middot; Planned</span>
+            </div>
+            <p>
+              Instant endless arena generator that solves flood-fill reachability checks locally so every new stage mixes portals, destructible crates, and hazard lanes with guaranteed fair paths.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-7"/></svg>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <h3 style="margin:0;">3. Neural Ghost Route Coach</h3>
+              <span class="badge venom">Phase 3 &middot; Planned</span>
+            </div>
+            <p>
+              Optional post-run summary comparing your saved Personal Best Ghost replay against shortest-turn theoretical lines to highlight faster cornering and combo timing.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon ember">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 11-12 0c0-3 1.5-5.5 3.5-7.5 0 2 1 3 2.5 3C11 6.5 11.5 4.5 12 2z"/></svg>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <h3 style="margin:0;">4. New Biomes &amp; Boss Mutators</h3>
+              <span class="badge gold">Future Expansion</span>
+            </div>
+            <p>
+              Beyond the initial 6 living worlds, future Play Store updates delivered via <code>in_app_update</code> plan timed boss arenas, dual-snake co-op challenges, and mythic skins.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px;" data-reveal>
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <p class="eyebrow"><span class="dot"></span> Automatic Play Store Updates</p>
+            <h2>Play Now &amp; Receive Every Update Automatically</h2>
+            <p class="lead" style="margin-bottom:0;">
+              Built with Google Play <code>in_app_update</code> support so new worlds and upcoming AI features reach you seamlessly.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-playstore" href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#00d2ff" d="M3.6 2.1c-.3.3-.5.8-.5 1.4v17c0 .6.2 1.1.5 1.4l.1.1 9.5-9.5v-.2L3.7 2l-.1.1z"/>
+                <path fill="#00f076" d="M16.4 15.6l-3.2-3.2v-.2l3.2-3.2.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1.1z"/>
+                <path fill="#ff3a44" d="M16.5 15.5l-3.3-3.3-9.6 9.6c.4.4 1 .4 1.7 0l11.2-6.3z"/>
+                <path fill="#ffc900" d="M16.5 8.5L5.3 2.2c-.7-.4-1.3-.4-1.7 0l9.6 9.6 3.3-3.3z"/>
+              </svg>
+              Get on Google Play
+            </a>
+            <a class="btn btn-secondary" href="download.html">Android Technical Specs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <img src="assets/images/hero_snake_cutout.png" alt="Retro Snake" />
+            <span>RETRO <span class="accent">SNAKE</span></span>
+          </a>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:12px;">
+            Retro Snake: Serpent Odyssey by <strong>FlutterFever</strong>.<br />
+            Offline 2.5D arcade snake game for Android (<code>com.flutterfever.retro_snake</code>).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="index.html">Overview</a>
+          <a href="worlds.html">Worlds &amp; 30 Levels</a>
+          <a href="serpents.html">12 Serpent Heroes</a>
+          <a href="modes.html">Modes &amp; Controls</a>
+        </div>
+        <div class="footer-col">
+          <h4>Showcase</h4>
+          <a href="screenshots.html">Screenshot Gallery</a>
+          <a href="upcoming.html">AI Lab &amp; Upcoming</a>
+          <a href="download.html">Android Specs</a>
+          <a href="faq.html">Player FAQ</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Play Store</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer">Open on Google Play</a>
+          <a href="mailto:theflutterfever@gmail.com">theflutterfever@gmail.com</a>
+          <a href="sitemap.xml">XML Sitemap</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Retro Snake: Serpent Odyssey &middot; FlutterFever</span>
+        <span>Offline Arcade &middot; Zero Ads &middot; Zero Data Collection</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
