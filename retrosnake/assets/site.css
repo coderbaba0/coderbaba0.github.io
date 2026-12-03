@@ -1183,11 +1183,11 @@ h3 {
 /* Screenshot Gallery */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1020px) {
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
