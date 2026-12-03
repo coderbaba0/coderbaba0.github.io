@@ -29,8 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=5" />
-  <script src="assets/site.js?v=5" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=6" />
+  <script src="assets/site.js?v=6" defer></script>
 
   <script type="application/ld+json">
   {
@@ -93,116 +93,85 @@
     <section class="hero hero-cinema">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow"><span class="dot"></span> Free Offline Arcade &middot; Android</p>
-          <h1>Classic Snake.<br /><span class="grad-text">Reborn in 2.5D.</span></h1>
+          <p class="eyebrow">2.5D Offline Arcade &middot; Android</p>
+          <h1>
+            <span id="snake-title-writer" class="snake-title-wrap" data-text="RETRO SNAKE">
+              <span class="snake-letters">RETRO SNAKE</span>
+              <svg class="snake-walker" viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="13" fill="#b6f36b"/>
+                <circle cx="14" cy="14" r="3" fill="#06110a"/>
+                <circle cx="22" cy="14" r="3" fill="#06110a"/>
+                <circle cx="14.6" cy="13.2" r="1.1" fill="#ffffff"/>
+                <circle cx="22.6" cy="13.2" r="1.1" fill="#ffffff"/>
+                <path d="M12.5 21.5c2 2.8 9 2.8 11 0" fill="none" stroke="#06110a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M18 28v4M18 32l-2.5 2.5M18 32l2.5 2.5" stroke="#ff4d6d" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span><br />
+            <span class="grad-text">Reborn in 2.5D.</span>
+          </h1>
           <p class="lead">
-            Slither through 6 living worlds, beat 30 handcrafted stages, unlock 12 animated dragons, and outrun your own Ghost replay &mdash; built for crisp mobile play with zero ads.
+            Slither through 6 living worlds, beat 30 handcrafted stages, unlock 12 animated dragons, and outrun your own Ghost &mdash; 100% offline with zero ads.
           </p>
-          <div class="pill-strip" style="margin-top:0; margin-bottom:20px;">
-            <span class="badge venom">100% Offline</span>
-            <span class="badge cyan">Zero Ads</span>
-            <span class="badge gold">Ghost Racing</span>
-            <span class="badge violet">60&ndash;120 FPS</span>
-          </div>
           <div class="btn-row">
             <a class="play-badge-link" href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer" aria-label="Get Retro Snake on Google Play">
               <img src="assets/images/google-play-badge.svg" alt="Get it on Google Play" />
             </a>
             <a class="btn btn-secondary" href="worlds.html">Explore 30 Levels</a>
-            <a class="btn btn-ghost" href="upcoming.html">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="anim-spin" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" stroke-dasharray="14 6"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-              AI Lab
-            </a>
           </div>
-          <div class="hero-stats">
-            <div class="stat-card">
+          <div class="hero-metrics">
+            <div class="metric-item">
               <span class="num" data-count="6">6</span>
               <span class="lbl">Living Worlds</span>
             </div>
-            <div class="stat-card">
+            <div class="metric-item">
               <span class="num" data-count="30">30</span>
               <span class="lbl">Arcade Levels</span>
             </div>
-            <div class="stat-card">
+            <div class="metric-item">
               <span class="num" data-count="12">12</span>
               <span class="lbl">Dragon Serpents</span>
             </div>
-            <div class="stat-card">
+            <div class="metric-item">
               <span class="num" data-count="0">0</span>
               <span class="lbl">Ads &amp; Trackers</span>
             </div>
           </div>
         </div>
 
-        <!-- Fanned AAA Game Poster Stage with Live Fire Embers & Thumbnail Selector -->
+        <!-- Clean Single-Card Showcase with Subtle Fire Embers & Bottom Controls (Zero Overlapping Ghosts) -->
         <div class="poster-stage" data-poster-reel>
           <div class="fire-aura" aria-hidden="true"></div>
           <canvas id="device-fire" aria-hidden="true"></canvas>
 
           <div class="poster-deck">
-            <div class="poster-ghost-left" aria-hidden="true">
-              <img src="assets/images/07-level-up-your-snake-dragon.png" alt="" />
-            </div>
-            <div class="poster-card" title="Click to expand preview">
-              <div class="reel-slide active" data-caption="01 — Classic 1997 Reborn in 2.5D">
+            <div class="poster-card" title="Click to expand full preview">
+              <div class="reel-slide active" data-title="01 · Retro Snake Reborn" data-sub="2.5D Command Deck" data-caption="01 — Classic 1997 Reborn in 2.5D">
                 <img src="assets/images/01-retro-snake-reborn-dragon.png" alt="Retro Snake Command Home" />
-                <div class="reel-hud">
-                  <div><strong>01 &middot; REBORN</strong><span>2.5D Command Deck</span></div>
-                  <span class="badge venom" style="font-size:0.62rem; padding:3px 8px;">PLAY</span>
-                </div>
               </div>
-              <div class="reel-slide" data-caption="02 — Eat, Grow &amp; Survive Hazards">
+              <div class="reel-slide" data-title="02 · Eat, Grow, Survive" data-sub="Real-Time Combo Action" data-caption="02 — Eat, Grow &amp; Survive Hazards">
                 <img src="assets/images/02-eat-grow-survive-dragon.png" alt="Eat Grow Survive Gameplay" />
-                <div class="reel-hud">
-                  <div><strong>02 &middot; SURVIVE</strong><span>Real-Time Arena Action</span></div>
-                  <span class="badge gold" style="font-size:0.62rem; padding:3px 8px;">COMBO</span>
-                </div>
               </div>
-              <div class="reel-slide" data-caption="03 — 30 Levels &amp; 6 Living Worlds">
+              <div class="reel-slide" data-title="03 · 30 Campaign Levels" data-sub="6 Worlds · 90 Stars" data-caption="03 — 30 Levels &amp; 6 Living Worlds">
                 <img src="assets/images/03-30-levels-7-worlds-dragon.png" alt="30 Campaign Levels Map" />
-                <div class="reel-hud">
-                  <div><strong>03 &middot; CAMPAIGN</strong><span>6 Worlds &middot; 90 Stars</span></div>
-                  <span class="badge cyan" style="font-size:0.62rem; padding:3px 8px;">30 LV</span>
-                </div>
               </div>
-              <div class="reel-slide" data-caption="04 — Evolve From 1997 Pixel to Dragon">
+              <div class="reel-slide" data-title="04 · Pixel to Dragon" data-sub="4 Live Render Styles" data-caption="04 — Evolve From 1997 Pixel to Dragon">
                 <img src="assets/images/04-pixel-to-dragon-dragon.png" alt="Pixel to Dragon Evolution" />
-                <div class="reel-hud">
-                  <div><strong>04 &middot; EVOLUTION</strong><span>Pixel to Celestial Dragon</span></div>
-                  <span class="badge violet" style="font-size:0.62rem; padding:3px 8px;">EVOLVE</span>
-                </div>
               </div>
-              <div class="reel-slide" data-caption="05 — Unlock 12 Distinct Serpents">
+              <div class="reel-slide" data-title="05 · 12 Serpent Heroes" data-sub="Free Daily Coin Vault" data-caption="05 — Unlock 12 Distinct Serpents">
                 <img src="assets/images/05-unlock-12-snakes-dragon.png" alt="Serpent Studio 12 Heroes" />
-                <div class="reel-hud">
-                  <div><strong>05 &middot; STUDIO</strong><span>12 Collectible Serpents</span></div>
-                  <span class="badge venom" style="font-size:0.62rem; padding:3px 8px;">12 HEROES</span>
-                </div>
               </div>
-              <div class="reel-slide" data-caption="06 — Ghost Replay Racing &amp; Best Runs">
+              <div class="reel-slide" data-title="06 · Beat Your Best Run" data-sub="Personal Best Ghost Replays" data-caption="06 — Ghost Replay Racing &amp; Best Runs">
                 <img src="assets/images/06-beat-your-best-run-dragon.png" alt="Ghost Replay Best Run" />
-                <div class="reel-hud">
-                  <div><strong>06 &middot; GHOST RACE</strong><span>Beat Your Best Replay</span></div>
-                  <span class="badge crimson" style="font-size:0.62rem; padding:3px 8px;">REPLAY</span>
-                </div>
               </div>
-              <div class="reel-slide" data-caption="07 — Custom Controls, Speed &amp; Haptics">
+              <div class="reel-slide" data-title="07 · Custom Controls" data-sub="60–120 FPS &amp; Comfort Toggles" data-caption="07 — Custom Controls, Speed &amp; Haptics">
                 <img src="assets/images/07-level-up-your-snake-dragon.png" alt="Upgrade Controls and Speed" />
-                <div class="reel-hud">
-                  <div><strong>07 &middot; TUNING</strong><span>Pro Controls &amp; FPS</span></div>
-                  <span class="badge cyan" style="font-size:0.62rem; padding:3px 8px;">60-120 FPS</span>
-                </div>
               </div>
-            </div>
-            <div class="poster-ghost-right" aria-hidden="true">
-              <img src="assets/images/02-eat-grow-survive-dragon.png" alt="" />
             </div>
           </div>
 
-          <div class="reel-thumbs" aria-label="Jump to screenshot"></div>
+          <div class="reel-caption-bar">
+            <strong data-reel-title>01 &middot; Retro Snake Reborn</strong> &mdash; <span data-reel-sub>2.5D Command Deck</span>
+          </div>
 
           <div class="reel-controls">
             <button class="reel-btn" data-reel-prev type="button" aria-label="Previous screenshot">
