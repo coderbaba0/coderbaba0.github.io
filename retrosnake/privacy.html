@@ -52,109 +52,132 @@
         <a href="privacy.html" aria-current="page">Privacy</a>
       </nav>
       <a class="nav-cta desktop-only" href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer">
-        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#00d2ff" d="M3.6 2.1c-.3.3-.5.8-.5 1.4v17c0 .6.2 1.1.5 1.4l.1.1 9.5-9.5v-.2L3.7 2l-.1.1z"/>
-          <path fill="#00f076" d="M16.4 15.6l-3.2-3.2v-.2l3.2-3.2.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1.1z"/>
-          <path fill="#ff3a44" d="M16.5 15.5l-3.3-3.3-9.6 9.6c.4.4 1 .4 1.7 0l11.2-6.3z"/>
-          <path fill="#ffc900" d="M16.5 8.5L5.3 2.2c-.7-.4-1.3-.4-1.7 0l9.6 9.6 3.3-3.3z"/>
-        </svg>
+        <img src="assets/images/google-play-icon.svg" width="16" height="16" alt="" />
         Google Play
       </a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" style="padding-bottom:24px;">
+    <section class="hero hero-cinema" style="padding-bottom:24px;">
       <div class="container">
         <p class="eyebrow"><span class="dot"></span> Legal &amp; Data Safety</p>
         <h1>Privacy <span class="grad-text">Policy</span></h1>
         <p class="lead">
-          Privacy notice for <strong>Retro Snake: Serpent Odyssey</strong> (Android Package ID:
-          <code>com.flutterfever.retro_snake</code>), published by <strong>FlutterFever</strong>.
+          Transparent zero-tracking policy for <strong>Retro Snake: Serpent Odyssey</strong> (<code>com.flutterfever.retro_snake</code>), published by <strong>FlutterFever</strong>.
         </p>
         <div class="pill-strip">
-          <span class="badge venom">Effective Date: December 2026</span>
-          <span class="badge cyan">Zero Personal Tracking</span>
-          <span class="badge gold">100% Offline Gameplay</span>
+          <span class="badge venom">Effective: December 2026</span>
+          <span class="badge cyan">Zero Personal Data Collected</span>
+          <span class="badge gold">100% Offline Arcade</span>
           <span class="badge">Zero Ads</span>
         </div>
       </div>
     </section>
 
     <section class="section" style="padding-top:16px;">
-      <div class="container" style="max-width:880px;">
-        <div class="legal-box">
-          <h2>1. Overview &amp; Zero Personal Data Collection</h2>
-          <p>
-            Retro Snake: Serpent Odyssey ("the App"), developed and published by <strong>FlutterFever</strong>, is designed as a self-contained, offline arcade game. We do <strong>not</strong> collect, transmit, store on remote servers, rent, or sell any personal data, contact lists, precise or coarse location, camera/microphone recordings, SMS/call logs, device identifiers, advertising IDs, or behavioral gameplay analytics.
-          </p>
+      <div class="container trust-layout">
+        <div>
+          <div class="legal-box">
+            <h2>1. Overview &amp; Zero Personal Data Collection</h2>
+            <p>
+              Retro Snake: Serpent Odyssey ("the App"), developed and published by <strong>FlutterFever</strong>, is designed as a self-contained, offline arcade game. We do <strong>not</strong> collect, transmit, store on remote servers, rent, or sell any personal data, contact lists, precise or coarse location, camera/microphone recordings, SMS/call logs, device identifiers, advertising IDs, or behavioral gameplay analytics.
+            </p>
+          </div>
+
+          <div class="legal-box">
+            <h2>2. Local Device Storage Only</h2>
+            <p>
+              To deliver campaign progression and customization without requiring an online account, the App saves game state exclusively on your local device database (SQLite / SharedPreferences):
+            </p>
+            <ul>
+              <li>Optional player display nickname and chosen in-app serpent avatar icon.</li>
+              <li>Campaign stars, unlocked worlds (Levels 01&ndash;30), earned virtual coins, and unlocked serpent skins.</li>
+              <li>Local high scores, Ghost Replay run histories, and paused mid-level checkpoints.</li>
+              <li>Audio, haptics, speed, visual comfort (Reduced Motion / Camera Screen Shake), and control layout settings.</li>
+            </ul>
+            <p style="margin-top:10px;">
+              This data never leaves your device unless you explicitly use an Android share action. Uninstalling the App or clearing App Storage in Android Settings permanently erases all locally saved progress.
+            </p>
+          </div>
+
+          <div class="legal-box">
+            <h2>3. Zero Third-Party Ads &amp; Analytics SDKs</h2>
+            <p>
+              Retro Snake contains <strong>no advertisements</strong>, no ad mediation SDKs, no social tracking pixels, and no third-party telemetry or crash profiling SDKs harvesting user identifiers.
+            </p>
+          </div>
+
+          <div class="legal-box">
+            <h2>4. Device Permissions &amp; Google Play Updates</h2>
+            <p>
+              The Android application manifest only requests the standard <code>android.permission.VIBRATE</code> permission so the device can trigger optional tactile haptics during pickups, combos, and collisions (which can be disabled at any time in Settings).
+            </p>
+            <p style="margin-top:10px;">
+              When distributed via Google Play Store, the App integrates the official Google Play In-App Updates API (<code>in_app_update</code>) to check with the Google Play Store app on your device whether a newer release is available while online. That update check is handled directly by Google Play Services subject to Google's Privacy Policy, and FlutterFever receives no personal user information from it.
+            </p>
+          </div>
+
+          <div class="legal-box">
+            <h2>5. User-Initiated Sharing &amp; Communication</h2>
+            <p>
+              Score summaries or stats are shared only when you deliberately tap a Share or Copy option inside the App, or when you manually initiate an email to our support inbox.
+            </p>
+          </div>
+
+          <div class="legal-box">
+            <h2>6. Children's Privacy</h2>
+            <p>
+              Because Retro Snake collects zero personal information from any user, does not prompt for personal registration details, and displays zero targeted or third-party advertisements, it complies with standard expectations protecting players of all ages, including children under 13.
+            </p>
+          </div>
+
+          <div class="legal-box">
+            <h2>7. Virtual Items &amp; Entertainment Disclaimer</h2>
+            <p>
+              All serpents, coat patterns, biomes, virtual coins, achievements, and high scores inside Retro Snake are purely digital entertainment mechanics and hold zero real-world monetary value. Coins cannot be purchased with real currency, transferred, or redeemed outside the App.
+            </p>
+          </div>
+
+          <div class="legal-box" style="margin-bottom:0;">
+            <h2>8. Changes to This Policy &amp; Contact Information</h2>
+            <p>
+              If future releases introduce optional online features (such as cloud saves or global leaderboards), this Privacy Policy and the in-app Privacy Policy screen will be updated prior to release.
+            </p>
+          </div>
         </div>
 
-        <div class="legal-box">
-          <h2>2. Local Device Storage Only</h2>
-          <p>
-            To deliver campaign progression and customization without requiring an online account, the App saves game state exclusively on your local device database (SQLite / SharedPreferences):
-          </p>
-          <ul>
-            <li>Optional player display nickname and chosen in-app serpent avatar icon.</li>
-            <li>Campaign stars, unlocked worlds (Levels 01&ndash;30), earned virtual coins, and unlocked serpent skins.</li>
-            <li>Local high scores, Ghost Replay run histories, and paused mid-level checkpoints.</li>
-            <li>Audio, haptics, speed, visual comfort (Reduced Motion / Camera Screen Shake), and control layout settings.</li>
-          </ul>
-          <p style="margin-top:10px;">
-            This data never leaves your device unless you explicitly use an Android share action. Uninstalling the App or clearing App Storage in Android Settings permanently erases all locally saved progress.
-          </p>
-        </div>
+        <aside class="trust-sidebar">
+          <div class="card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Play Console Data Safety</h3>
+            <ul class="check-list" style="margin-top:10px; margin-bottom:0;">
+              <li><span class="check-dot"></span><span>No personal data collected</span></li>
+              <li><span class="check-dot"></span><span>No data shared with third parties</span></li>
+              <li><span class="check-dot"></span><span>100% local SQLite save state</span></li>
+              <li><span class="check-dot"></span><span>Zero third-party ad SDKs</span></li>
+            </ul>
+          </div>
 
-        <div class="legal-box">
-          <h2>3. Zero Third-Party Ads &amp; Analytics SDKs</h2>
-          <p>
-            Retro Snake contains <strong>no advertisements</strong>, no ad mediation SDKs, no social tracking pixels, and no third-party telemetry or crash profiling SDKs harvesting user identifiers.
-          </p>
-        </div>
+          <div class="card">
+            <p class="eyebrow"><span class="dot"></span> Developer Contact</p>
+            <p style="margin-bottom:10px;">
+              <strong>Publisher:</strong> FlutterFever<br />
+              <strong>Package:</strong> <code>com.flutterfever.retro_snake</code><br />
+              <strong>Email:</strong> <a href="mailto:theflutterfever@gmail.com" style="color:var(--venom); text-decoration:underline;">theflutterfever@gmail.com</a>
+            </p>
+          </div>
 
-        <div class="legal-box">
-          <h2>4. Device Permissions &amp; Google Play Updates</h2>
-          <p>
-            The Android application manifest only requests the standard <code>android.permission.VIBRATE</code> permission so the device can trigger optional tactile haptics during pickups, combos, and collisions (which can be disabled at any time in Settings).
-          </p>
-          <p style="margin-top:10px;">
-            When distributed via Google Play Store, the App integrates the official Google Play In-App Updates API (<code>in_app_update</code>) to check with the Google Play Store app on your device whether a newer release is available while online. That update check is handled directly by Google Play Services subject to Google's Privacy Policy, and FlutterFever receives no personal user information from it.
-          </p>
-        </div>
-
-        <div class="legal-box">
-          <h2>5. User-Initiated Sharing &amp; Communication</h2>
-          <p>
-            Score summaries or stats are shared only when you deliberately tap a Share or Copy option inside the App, or when you manually initiate an email to our support inbox.
-          </p>
-        </div>
-
-        <div class="legal-box">
-          <h2>6. Children's Privacy</h2>
-          <p>
-            Because Retro Snake collects zero personal information from any user, does not prompt for personal registration details, and displays zero targeted or third-party advertisements, it complies with standard expectations protecting players of all ages, including children under 13.
-          </p>
-        </div>
-
-        <div class="legal-box">
-          <h2>7. Virtual Items &amp; Entertainment Disclaimer</h2>
-          <p>
-            All serpents, coat patterns, biomes, virtual coins, achievements, and high scores inside Retro Snake are purely digital entertainment mechanics and hold zero real-world monetary value. Coins cannot be purchased with real currency, transferred, or redeemed outside the App.
-          </p>
-        </div>
-
-        <div class="legal-box">
-          <h2>8. Changes to This Policy &amp; Contact Information</h2>
-          <p>
-            If future releases introduce optional online features (such as cloud saves or global leaderboards), this Privacy Policy and the in-app Privacy Policy screen will be updated prior to release. For any privacy question, data safety inquiry, or support request, contact the developer directly:
-          </p>
-          <p style="margin-top:12px;">
-            <strong>Publisher:</strong> FlutterFever<br />
-            <strong>Application:</strong> Retro Snake: Serpent Odyssey (<code>com.flutterfever.retro_snake</code>)<br />
-            <strong>Email:</strong> <a href="mailto:theflutterfever@gmail.com" style="color:var(--venom); text-decoration:underline;">theflutterfever@gmail.com</a>
-          </p>
-        </div>
+          <div class="card">
+            <p class="eyebrow"><span class="dot"></span> Play Safe Offline</p>
+            <h3 style="margin-bottom:10px;">Get Retro Snake Free</h3>
+            <a class="play-badge-link" href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer" aria-label="Get Retro Snake on Google Play">
+              <img src="assets/images/google-play-badge.svg" alt="Get it on Google Play" />
+            </a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>

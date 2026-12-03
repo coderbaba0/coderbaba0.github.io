@@ -30,9 +30,17 @@
     });
   });
 
-  // Scroll Reveal Observer
-  const revealEls = document.querySelectorAll("[data-reveal]");
-  if (revealEls.length) {
+  // Scroll Reveal Observer (auto-apply smoothly to cards, rows, legal blocks, FAQ items)
+  const revealTargets = Array.from(
+    document.querySelectorAll("[data-reveal], .card, .level-card, .legal-box, .faq-list details, .cta-banner")
+  );
+  if (revealTargets.length) {
+    revealTargets.forEach((el, idx) => {
+      el.setAttribute("data-reveal", "");
+      if (el.classList.contains("card") || el.classList.contains("level-card")) {
+        el.style.transitionDelay = `${(idx % 6) * 45}ms`;
+      }
+    });
     if ("IntersectionObserver" in window && !prefersReduced) {
       const obs = new IntersectionObserver(
         (entries) => {
@@ -43,11 +51,11 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
       );
-      revealEls.forEach((el) => obs.observe(el));
+      revealTargets.forEach((el) => obs.observe(el));
     } else {
-      revealEls.forEach((el) => el.classList.add("is-visible"));
+      revealTargets.forEach((el) => el.classList.add("is-visible"));
     }
   }
 
@@ -111,14 +119,17 @@
     });
   }
 
-  // Realistic Device Live Auto-Playing Reel Carousel
-  document.querySelectorAll("[data-device-reel]").forEach((stage) => {
+  // Interactive Poster Deck Carousel (no nested double-phone glitch!)
+  document.querySelectorAll("[data-poster-reel]").forEach((stage) => {
     const slides = Array.from(stage.querySelectorAll(".reel-slide"));
     const dotsWrap = stage.querySelector(".reel-dots");
+    const thumbsWrap = stage.querySelector(".reel-thumbs");
     const prevBtn = stage.querySelector("[data-reel-prev]");
     const nextBtn = stage.querySelector("[data-reel-next]");
     const toggleBtn = stage.querySelector("[data-reel-toggle]");
-    const screen = stage.querySelector(".phone-screen");
+    const mainCard = stage.querySelector(".poster-card");
+    const ghostLeft = stage.querySelector(".poster-ghost-left img");
+    const ghostRight = stage.querySelector(".poster-ghost-right img");
     if (!slides.length) return;
 
     let idx = 0;
@@ -126,9 +137,13 @@
     let timer = null;
 
     const dots = [];
-    if (dotsWrap) {
-      dotsWrap.innerHTML = "";
-      slides.forEach((_, i) => {
+    const thumbs = [];
+    if (dotsWrap) dotsWrap.innerHTML = "";
+    if (thumbsWrap) thumbsWrap.innerHTML = "";
+
+    slides.forEach((s, i) => {
+      const imgEl = s.querySelector("img");
+      if (dotsWrap) {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "reel-dot" + (i === 0 ? " active" : "");
@@ -139,13 +154,40 @@
         });
         dotsWrap.appendChild(b);
         dots.push(b);
-      });
-    }
+      }
+      if (thumbsWrap && imgEl) {
+        const t = document.createElement("button");
+        t.type = "button";
+        t.className = "reel-thumb" + (i === 0 ? " active" : "");
+        t.setAttribute("aria-label", imgEl.alt || `Preview ${i + 1}`);
+        const ti = document.createElement("img");
+        ti.src = imgEl.src;
+        ti.alt = "";
+        t.appendChild(ti);
+        t.addEventListener("click", () => {
+          go(i);
+          restart();
+        });
+        thumbsWrap.appendChild(t);
+        thumbs.push(t);
+      }
+    });
+
+    const syncGhosts = () => {
+      const prevIdx = (idx - 1 + slides.length) % slides.length;
+      const nextIdx = (idx + 1) % slides.length;
+      const prevImg = slides[prevIdx]?.querySelector("img");
+      const nextImg = slides[nextIdx]?.querySelector("img");
+      if (ghostLeft && prevImg) ghostLeft.src = prevImg.src;
+      if (ghostRight && nextImg) ghostRight.src = nextImg.src;
+    };
 
     const go = (nextIdx) => {
       idx = (nextIdx + slides.length) % slides.length;
       slides.forEach((s, i) => s.classList.toggle("active", i === idx));
       dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      thumbs.forEach((t, i) => t.classList.toggle("active", i === idx));
+      syncGhosts();
     };
 
     const restart = () => {
@@ -155,18 +197,9 @@
       }
     };
 
-    if (prevBtn) {
-      prevBtn.addEventListener("click", () => {
-        go(idx - 1);
-        restart();
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        go(idx + 1);
-        restart();
-      });
-    }
+    syncGhosts();
+    if (prevBtn) prevBtn.addEventListener("click", () => { go(idx - 1); restart(); });
+    if (nextBtn) nextBtn.addEventListener("click", () => { go(idx + 1); restart(); });
     if (toggleBtn) {
       toggleBtn.addEventListener("click", () => {
         playing = !playing;
@@ -178,8 +211,8 @@
         restart();
       });
     }
-    if (screen) {
-      screen.addEventListener("click", () => {
+    if (mainCard) {
+      mainCard.addEventListener("click", () => {
         const activeSlide = slides[idx];
         const img = activeSlide && activeSlide.querySelector("img");
         const title = activeSlide && activeSlide.getAttribute("data-caption");

@@ -52,30 +52,31 @@
         <a href="privacy.html">Privacy</a>
       </nav>
       <a class="nav-cta desktop-only" href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer">
-        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#00d2ff" d="M3.6 2.1c-.3.3-.5.8-.5 1.4v17c0 .6.2 1.1.5 1.4l.1.1 9.5-9.5v-.2L3.7 2l-.1.1z"/>
-          <path fill="#00f076" d="M16.4 15.6l-3.2-3.2v-.2l3.2-3.2.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.7 2.1-.1.1z"/>
-          <path fill="#ff3a44" d="M16.5 15.5l-3.3-3.3-9.6 9.6c.4.4 1 .4 1.7 0l11.2-6.3z"/>
-          <path fill="#ffc900" d="M16.5 8.5L5.3 2.2c-.7-.4-1.3-.4-1.7 0l9.6 9.6 3.3-3.3z"/>
-        </svg>
+        <img src="assets/images/google-play-icon.svg" width="16" height="16" alt="" />
         Google Play
       </a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" style="padding-bottom:24px;">
+    <section class="hero hero-cinema" style="padding-bottom:24px;">
       <div class="container">
         <p class="eyebrow"><span class="dot"></span> Player Knowledge Base</p>
         <h1>Frequently Asked <span class="grad-text">Questions</span></h1>
         <p class="lead">
-          Quick answers on gameplay mechanics, controls, visual comfort toggles, local save files, and how to unlock all 12 Serpent Heroes without spending a cent.
+          Quick answers on offline play, Ghost racing, unlocking all 12 dragons free, Camera Screen Shake, and game controls.
         </p>
+        <div class="btn-row">
+          <a class="play-badge-link" href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer" aria-label="Get Retro Snake on Google Play">
+            <img src="assets/images/google-play-badge.svg" alt="Get it on Google Play" />
+          </a>
+          <a class="btn btn-secondary" href="privacy.html">Read Privacy Policy</a>
+        </div>
       </div>
     </section>
 
     <section class="section" style="padding-top:16px;">
-      <div class="container" style="max-width:860px;">
+      <div class="container trust-layout">
         <div class="faq-list">
           <details open>
             <summary>Does Retro Snake work 100% offline?</summary>
@@ -143,16 +144,25 @@
           </details>
         </div>
 
-        <div class="cta-banner" style="margin-top:40px;">
-          <div>
-            <p class="eyebrow"><span class="dot"></span> Google Play &amp; Privacy</p>
-            <h2 style="font-size:1.45rem;">Need Our Play Store Privacy Policy?</h2>
-            <p class="lead" style="margin-bottom:0; font-size:0.96rem;">Read our transparent zero-data-collection policy built directly for Android &amp; Play Console compliance.</p>
+        <aside class="trust-sidebar">
+          <div class="card">
+            <p class="eyebrow"><span class="dot"></span> Install Free</p>
+            <h3>Download on Google Play</h3>
+            <p style="margin-bottom:16px;">No ads, no forced account login, and full 30-level campaign playable anytime offline.</p>
+            <a class="play-badge-link" href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer" aria-label="Get Retro Snake on Google Play">
+              <img src="assets/images/google-play-badge.svg" alt="Get it on Google Play" />
+            </a>
           </div>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="privacy.html">Open Privacy Policy</a>
+          <div class="card">
+            <p class="eyebrow"><span class="dot"></span> Quick Links</p>
+            <ul class="check-list" style="margin-bottom:0;">
+              <li><span class="check-dot"></span><a href="worlds.html" style="color:var(--text);">Explore All 30 Campaign Levels</a></li>
+              <li><span class="check-dot"></span><a href="serpents.html" style="color:var(--text);">Unlock 12 Serpent Heroes</a></li>
+              <li><span class="check-dot"></span><a href="upcoming.html" style="color:var(--text);">Preview AI Duel Roadmap</a></li>
+              <li><span class="check-dot"></span><a href="privacy.html" style="color:var(--text);">Official Play Store Privacy Policy</a></li>
+            </ul>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
   </main>
