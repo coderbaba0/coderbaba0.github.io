@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#060a09" />
+  <title>Worlds &amp; 30 Levels — Retro Snake: Serpent Odyssey</title>
+  <meta name="description" content="Explore all 6 living worlds and 30 campaign levels in Retro Snake: Green Valley, Desert Ruins, Frozen Kingdom, Cyber City, Inferno, and Cosmic Arena." />
+  <link rel="canonical" href="https://coderbaba0.github.io/retrosnake/worlds.html" />
+  <link rel="icon" type="image/png" href="assets/images/hero_snake_cutout.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/images/hero_snake_cutout.png" alt="Retro Snake Emblem" />
+        <span>RETRO <span class="accent">SNAKE</span></span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav id="main-nav" class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Overview</a>
+        <a href="worlds.html" aria-current="page">Worlds &amp; Levels</a>
+        <a href="serpents.html">12 Serpents</a>
+        <a href="modes.html">Modes &amp; Controls</a>
+        <a href="screenshots.html">Screenshots</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+      <a class="nav-cta desktop-only" href="download.html">Get the App</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" style="padding-bottom:24px;">
+      <div class="container split">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Campaign Progression</p>
+          <h1>6 Living Worlds.<br /><span class="grad-text">30 Handcrafted Levels.</span></h1>
+          <p class="lead">
+            Every world transforms the arena with layered 2.5D Tiled environments, animated fire or portal borders,
+            ambient spores/snow/embers, distinct obstacles, and up to 90 campaign stars to earn.
+          </p>
+          <div class="pill-strip">
+            <span class="badge venom">90 Total Campaign Stars</span>
+            <span class="badge gold">Exit Gates &amp; Portals</span>
+            <span class="badge crimson">Animated Hazards</span>
+          </div>
+        </div>
+        <div class="hero-panel" style="padding:14px;">
+          <img src="assets/images/03-30-levels-7-worlds-dragon.png" alt="Worlds Map UI in Retro Snake"
+               data-lightbox-src="assets/images/03-30-levels-7-worlds-dragon.png"
+               data-lightbox-caption="Worlds Map Progression Screen"
+               style="border-radius:14px; cursor:pointer;" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow"><span class="dot"></span> Complete Level Matrix</p>
+            <h2>Filter Levels by World</h2>
+          </div>
+        </div>
+
+        <div class="filter-bar" data-filter-group data-filter-target="#levels-container .level-card">
+          <button class="filter-pill active" data-filter="all" type="button">All 30 Levels</button>
+          <button class="filter-pill" data-filter="w1" type="button">W1: Green Valley (1–5)</button>
+          <button class="filter-pill" data-filter="w2" type="button">W2: Desert Ruins (6–10)</button>
+          <button class="filter-pill" data-filter="w3" type="button">W3: Frozen Kingdom (11–15)</button>
+          <button class="filter-pill" data-filter="w4" type="button">W4: Cyber City (16–20)</button>
+          <button class="filter-pill" data-filter="w5" type="button">W5: Inferno (21–25)</button>
+          <button class="filter-pill" data-filter="w6" type="button">W6: Cosmic Arena (26–30)</button>
+        </div>
+
+        <div id="levels-container" class="level-grid">
+          <!-- World 1: Green Valley -->
+          <article class="level-card" data-category="w1">
+            <div class="level-head"><span class="level-num">LV 01 · GREEN VALLEY</span><span class="badge venom">Easy</span></div>
+            <h3>First Bite</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Basic Movement — Warm up in Haunted Jungle glades with wrap portals.</p>
+          </article>
+          <article class="level-card" data-category="w1">
+            <div class="level-head"><span class="level-num">LV 02 · GREEN VALLEY</span><span class="badge venom">Easy</span></div>
+            <h3>Growing Fast</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Combo Speed Ramp — Chain fast fruit pickups as speed climbs.</p>
+          </article>
+          <article class="level-card" data-category="w1">
+            <div class="level-head"><span class="level-num">LV 03 · GREEN VALLEY</span><span class="badge cyan">Normal</span></div>
+            <h3>Border Control</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Solid Wall Collisions — Animated fire perimeters punish edge slips.</p>
+          </article>
+          <article class="level-card" data-category="w1">
+            <div class="level-head"><span class="level-num">LV 04 · GREEN VALLEY</span><span class="badge cyan">Normal</span></div>
+            <h3>Block World</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Static Obstacles — High-visibility glowing blockers tighten corridors.</p>
+          </article>
+          <article class="level-card" data-category="w1">
+            <div class="level-head"><span class="level-num">LV 05 · GREEN VALLEY</span><span class="badge gold">Challenging</span></div>
+            <h3>Valley Gate</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Dual Objectives + Exit — Complete food goals then reach the glowing Exit.</p>
+          </article>
+
+          <!-- World 2: Desert Ruins -->
+          <article class="level-card" data-category="w2">
+            <div class="level-head"><span class="level-num">LV 06 · DESERT RUINS</span><span class="badge cyan">Normal</span></div>
+            <h3>Food Hunter</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Timed Desert Fruit — Collect shimmering golden fruit before timers expire.</p>
+          </article>
+          <article class="level-card" data-category="w2">
+            <div class="level-head"><span class="level-num">LV 07 · DESERT RUINS</span><span class="badge cyan">Normal</span></div>
+            <h3>Poison Zone</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Avoid Toxic Fruit — Dodge skull poison spawns among temple pillars.</p>
+          </article>
+          <article class="level-card" data-category="w2">
+            <div class="level-head"><span class="level-num">LV 08 · DESERT RUINS</span><span class="badge gold">Hard</span></div>
+            <h3>Color Sequence</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Ordered Collection — Eat multi-type temple offerings in strict sequence.</p>
+          </article>
+          <article class="level-card" data-category="w2">
+            <div class="level-head"><span class="level-num">LV 09 · DESERT RUINS</span><span class="badge gold">Hard</span></div>
+            <h3>Moving Trouble</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Patrolling Ruins — Time your turns around mobile stone guardians.</p>
+          </article>
+          <article class="level-card" data-category="w2">
+            <div class="level-head"><span class="level-num">LV 10 · DESERT RUINS</span><span class="badge gold">Hard</span></div>
+            <h3>Sand Portal</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Warp Gates + Exit — Teleport across the ruined sanctuary to escape.</p>
+          </article>
+
+          <!-- World 3: Frozen Kingdom -->
+          <article class="level-card" data-category="w3">
+            <div class="level-head"><span class="level-num">LV 11 · FROZEN KINGDOM</span><span class="badge gold">Hard</span></div>
+            <h3>Speed Rush</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Dynamic Pace — Razor reflexes across shimmering ice bridges.</p>
+          </article>
+          <article class="level-card" data-category="w3">
+            <div class="level-head"><span class="level-num">LV 12 · FROZEN KINGDOM</span><span class="badge gold">Hard</span></div>
+            <h3>Limited Moves</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">95 Move Budget — Plan optimal routes with zero wasted steps.</p>
+          </article>
+          <article class="level-card" data-category="w3">
+            <div class="level-head"><span class="level-num">LV 13 · FROZEN KINGDOM</span><span class="badge crimson">Expert</span></div>
+            <h3>Forbidden Bite</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">No Repeated Food — Never eat the same food flavor twice in a row.</p>
+          </article>
+          <article class="level-card" data-category="w3">
+            <div class="level-head"><span class="level-num">LV 14 · FROZEN KINGDOM</span><span class="badge crimson">Expert</span></div>
+            <h3>Survival Arena</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Spikes + No Power-Ups — Pure precision among frost hazards.</p>
+          </article>
+          <article class="level-card" data-category="w3">
+            <div class="level-head"><span class="level-num">LV 15 · FROZEN KINGDOM</span><span class="badge violet">Master</span></div>
+            <h3>Snake Master</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Final Frozen Trial — Multi-hazard glacier showdown.</p>
+          </article>
+
+          <!-- World 4: Cyber City -->
+          <article class="level-card" data-category="w4">
+            <div class="level-head"><span class="level-num">LV 16 · CYBER CITY</span><span class="badge gold">Hard</span></div>
+            <h3>Neon Grid</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Cyber Warp Portals — Cross-sector portal teleports in dark neon arenas.</p>
+          </article>
+          <article class="level-card" data-category="w4">
+            <div class="level-head"><span class="level-num">LV 17 · CYBER CITY</span><span class="badge gold">Hard</span></div>
+            <h3>Electric Barrier</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Lasers &amp; Patrol Drones — Weave between pulsing energy nodes.</p>
+          </article>
+          <article class="level-card" data-category="w4">
+            <div class="level-head"><span class="level-num">LV 18 · CYBER CITY</span><span class="badge crimson">Expert</span></div>
+            <h3>Data Stream</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Strict Packet Sequence — Chain high-speed pickups cleanly.</p>
+          </article>
+          <article class="level-card" data-category="w4">
+            <div class="level-head"><span class="level-num">LV 19 · CYBER CITY</span><span class="badge crimson">Expert</span></div>
+            <h3>Firewall Maze</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Twin Portals + Exit — Thread tight neon firewalls to unlock escape.</p>
+          </article>
+          <article class="level-card" data-category="w4">
+            <div class="level-head"><span class="level-num">LV 20 · CYBER CITY</span><span class="badge crimson">Expert</span></div>
+            <h3>Cyber Core</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Neon Core Finale — Master electric conduits and timed goals.</p>
+          </article>
+
+          <!-- World 5: Inferno -->
+          <article class="level-card" data-category="w5">
+            <div class="level-head"><span class="level-num">LV 21 · INFERNO</span><span class="badge crimson">Expert</span></div>
+            <h3>Magma Trail</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Fast Expiring Fruit — Sprint across bubbling volcanic ridges.</p>
+          </article>
+          <article class="level-card" data-category="w5">
+            <div class="level-head"><span class="level-num">LV 22 · INFERNO</span><span class="badge crimson">Expert</span></div>
+            <h3>Ember Pit</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Lava Vents &amp; Spores — Dodge glowing magma fissures while growing.</p>
+          </article>
+          <article class="level-card" data-category="w5">
+            <div class="level-head"><span class="level-num">LV 23 · INFERNO</span><span class="badge crimson">Expert</span></div>
+            <h3>Obsidian Gauntlet</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Survive 30s Patrols — Endure volcanic guardians in narrow lanes.</p>
+          </article>
+          <article class="level-card" data-category="w5">
+            <div class="level-head"><span class="level-num">LV 24 · INFERNO</span><span class="badge violet">Master</span></div>
+            <h3>Ash Labyrinth</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">90-Move Maze — Strict move budget inside volcanic ruins.</p>
+          </article>
+          <article class="level-card" data-category="w5">
+            <div class="level-head"><span class="level-num">LV 25 · INFERNO</span><span class="badge violet">Master</span></div>
+            <h3>Volcano Crown</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">No Repeat + Crater Exit — Peak endurance test before orbit.</p>
+          </article>
+
+          <!-- World 6: Cosmic Arena -->
+          <article class="level-card" data-category="w6">
+            <div class="level-head"><span class="level-num">LV 26 · COSMIC ARENA</span><span class="badge violet">Master</span></div>
+            <h3>Zero-G Drift</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">High-Speed Wrap Orbit — Lightning wrap jumps in outer space.</p>
+          </article>
+          <article class="level-card" data-category="w6">
+            <div class="level-head"><span class="level-num">LV 27 · COSMIC ARENA</span><span class="badge violet">Master</span></div>
+            <h3>Wormhole Jump</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Twin Wormholes + Guard — Precision teleportation around orbit sentries.</p>
+          </article>
+          <article class="level-card" data-category="w6">
+            <div class="level-head"><span class="level-num">LV 28 · COSMIC ARENA</span><span class="badge violet">Master</span></div>
+            <h3>Star Alignment</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">5-Step Nova Sequence — Complete multi-star pattern under pressure.</p>
+          </article>
+          <article class="level-card" data-category="w6">
+            <div class="level-head"><span class="level-num">LV 29 · COSMIC ARENA</span><span class="badge violet">Master</span></div>
+            <h3>Void Survival</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">35s Pure Skill — Survive cosmic hazards without losing focus.</p>
+          </article>
+          <article class="level-card" data-category="w6">
+            <div class="level-head"><span class="level-num">LV 30 · COSMIC ARENA</span><span class="badge gold">Grandmaster</span></div>
+            <h3>Cosmic Master</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Grand 30th Trial — Clear the ultimate stage to unlock Celestial Dragon.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <img src="assets/images/hero_snake_cutout.png" alt="Retro Snake" />
+            <span>RETRO <span class="accent">SNAKE</span></span>
+          </a>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:12px;">Published by <strong>FlutterFever</strong>.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <a href="index.html">Overview</a>
+          <a href="serpents.html">12 Serpents</a>
+          <a href="modes.html">Modes &amp; Controls</a>
+          <a href="screenshots.html">Screenshots</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="download.html">Download</a>
+          <a href="faq.html">FAQ</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:theflutterfever@gmail.com">theflutterfever@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Retro Snake: Serpent Odyssey · Package: com.flutterfever.retro_snake</span>
+        <span>6 Worlds · 30 Levels</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="shot-lightbox" class="lightbox" aria-label="Screenshot Preview">
+    <div class="lightbox-head">
+      <strong data-lightbox-title style="font-family:var(--font-display); font-size:0.9rem;">Preview</strong>
+      <button class="lightbox-close" type="button">Close</button>
+    </div>
+    <img src="" alt="Expanded Screenshot" />
+  </dialog>
+</body>
+</html>

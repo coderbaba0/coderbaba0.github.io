@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#060a09" />
+  <title>Game Modes, Hazards &amp; Precision Controls — Retro Snake</title>
+  <meta name="description" content="Explore Adventure, Classic 1997, Endless, Time Attack, Puzzle, and Daily Challenge modes along with Ghost replays, power-ups, and 4 precision control options." />
+  <link rel="canonical" href="https://coderbaba0.github.io/retrosnake/modes.html" />
+  <link rel="icon" type="image/png" href="assets/images/hero_snake_cutout.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/images/hero_snake_cutout.png" alt="Retro Snake Emblem" />
+        <span>RETRO <span class="accent">SNAKE</span></span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav id="main-nav" class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Overview</a>
+        <a href="worlds.html">Worlds &amp; Levels</a>
+        <a href="serpents.html">12 Serpents</a>
+        <a href="modes.html" aria-current="page">Modes &amp; Controls</a>
+        <a href="screenshots.html">Screenshots</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+      <a class="nav-cta desktop-only" href="download.html">Get the App</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" style="padding-bottom:24px;">
+      <div class="container split">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Gameplay Systems</p>
+          <h1>6 Arcade Modes.<br /><span class="grad-text">Precision Controls.</span></h1>
+          <p class="lead">
+            Powered by a deterministic fixed-step simulation engine with directional input buffering,
+            Retro Snake guarantees responsive 90-degree turns even at high combo speeds.
+          </p>
+        </div>
+        <div class="grid-2">
+          <img src="assets/images/02-eat-grow-survive-dragon.png" alt="Gameplay Arena" class="shot-card"
+               data-lightbox-src="assets/images/02-eat-grow-survive-dragon.png"
+               data-lightbox-caption="In-Game HUD &amp; Live Arena" />
+          <img src="assets/images/06-beat-your-best-run-dragon.png" alt="Records &amp; Replays" class="shot-card"
+               data-lightbox-src="assets/images/06-beat-your-best-run-dragon.png"
+               data-lightbox-caption="Records, Hall of Fame &amp; Personal Best Replays" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow"><span class="dot"></span> Modes</p>
+            <h2>Every Way to Play</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Adventure Campaign</h3>
+            <p>30 objective-driven levels across 6 worlds with stars, boss exits, portals, poison hazards, and unlockable heroes.</p>
+          </article>
+          <article class="card">
+            <h3>Classic 1997</h3>
+            <p>Original solid-wall arena rules with escalating speed and pure score chasing. Switch to Nokia Brick Pixel style for authentic nostalgia.</p>
+          </article>
+          <article class="card">
+            <h3>Endless &amp; Survival</h3>
+            <p>Wrap-enabled high-combo marathon designed for massive snake lengths, combo multipliers, and endurance mastery.</p>
+          </article>
+          <article class="card">
+            <h3>Time Attack</h3>
+            <p>90-second score blitz rewarding rapid turns, combo routing, and aggressive pickups before the clock runs out.</p>
+          </article>
+          <article class="card">
+            <h3>Puzzle Trials</h3>
+            <p>Strict move budgets, ordered food sequences, and forbidden repeat rules turning snake motion into spatial tactics.</p>
+          </article>
+          <article class="card">
+            <h3>Daily Challenge</h3>
+            <p>Seeded daily runs generating the exact same board challenge each day with bonus coin payouts on completion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow"><span class="dot"></span> Custom Controls</p>
+            <h2>Tuned for Every Play Style</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>4 Input Modes</h3>
+            <ul class="check-list" style="margin-top:12px; margin-bottom:0;">
+              <li><span class="check-dot"></span><span><strong>Swipe Gesture:</strong> Smooth drag anywhere on screen with configurable pixel sensitivity.</span></li>
+              <li><span class="check-dot"></span><span><strong>Floating Analog Joystick:</strong> Dynamic virtual thumbstick appearing wherever your thumb lands.</span></li>
+              <li><span class="check-dot"></span><span><strong>Ergonomic D-Pad:</strong> Resizable virtual pad supporting both Right-Handed and Left-Handed layouts.</span></li>
+              <li><span class="check-dot"></span><span><strong>Tap Zones:</strong> Direct four-way directional taps around center for one-handed play.</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Power-Ups, Portals &amp; Ghost Racing</h3>
+            <ul class="check-list" style="margin-top:12px; margin-bottom:0;">
+              <li><span class="check-dot"></span><span><strong>Tactical Power-Ups:</strong> Collect Shield, Magnet, Slow Motion, Freeze, Ghost Pass, and Combo Boosts.</span></li>
+              <li><span class="check-dot"></span><span><strong>Animated Arena Borders:</strong> Blazing fire walls indicate lethal boundaries, while pulsing warp rails show safe screen-wrap edges.</span></li>
+              <li><span class="check-dot"></span><span><strong>Ghost Replay Racing:</strong> Toggle your Personal Best Ghost in Adventure levels to race alongside your past top run.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <img src="assets/images/hero_snake_cutout.png" alt="Retro Snake" />
+            <span>RETRO <span class="accent">SNAKE</span></span>
+          </a>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:12px;">Published by <strong>FlutterFever</strong>.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <a href="index.html">Overview</a>
+          <a href="worlds.html">Worlds &amp; 30 Levels</a>
+          <a href="serpents.html">12 Serpents</a>
+          <a href="screenshots.html">Screenshots</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="download.html">Download</a>
+          <a href="faq.html">FAQ</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:theflutterfever@gmail.com">theflutterfever@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Retro Snake: Serpent Odyssey</span>
+        <span>6 Modes · 4 Control Schemes · Ghost Replays</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="shot-lightbox" class="lightbox" aria-label="Screenshot Preview">
+    <div class="lightbox-head">
+      <strong data-lightbox-title style="font-family:var(--font-display); font-size:0.9rem;">Preview</strong>
+      <button class="lightbox-close" type="button">Close</button>
+    </div>
+    <img src="" alt="Expanded Screenshot" />
+  </dialog>
+</body>
+</html>
