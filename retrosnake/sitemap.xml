@@ -2,38 +2,67 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://coderbaba0.github.io/retrosnake/</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://coderbaba0.github.io/retrosnake/worlds.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://coderbaba0.github.io/retrosnake/serpents.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://coderbaba0.github.io/retrosnake/modes.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://coderbaba0.github.io/retrosnake/download.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://coderbaba0.github.io/retrosnake/offline-snake-game.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://coderbaba0.github.io/retrosnake/classic-1997-snake-reborn.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://coderbaba0.github.io/retrosnake/powerups-and-ghost-racing.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coderbaba0.github.io/retrosnake/pro-tips-guide.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://coderbaba0.github.io/retrosnake/screenshots.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://coderbaba0.github.io/retrosnake/upcoming.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coderbaba0.github.io/retrosnake/download.html</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://coderbaba0.github.io/retrosnake/faq.html</loc>
-    <priority>0.7</priority>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://coderbaba0.github.io/retrosnake/privacy.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

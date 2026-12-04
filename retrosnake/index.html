@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#050807" />
+  <meta name="google-site-verification" content="SlPOwJhC5i1pMKVn1ZUrVQoyG_bZiVAW_iB6VBr-Oc0" />
   <title>Retro Snake: Serpent Odyssey — Offline 2.5D Arcade Snake Game for Android</title>
   <meta name="description" content="Download Retro Snake: Serpent Odyssey on Android. 100% offline 2.5D arcade snake game with 6 living worlds, 30 handcrafted levels, 12 unlockable serpent dragons, ghost racing, and zero ads." />
   <meta name="keywords" content="Retro Snake, Serpent Odyssey, offline snake game android, 2.5D arcade snake game, no ads snake game, classic 1997 snake reborn, dragon snake android game, ghost replay snake, Google Play offline game, FlutterFever" />
@@ -29,32 +30,84 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=6" />
-  <script src="assets/site.js?v=6" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=7" />
+  <script src="assets/site.js?v=7" defer></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "VideoGame",
-    "name": "Retro Snake: Serpent Odyssey",
-    "applicationCategory": "Game",
-    "gamePlatform": "Android",
-    "operatingSystem": "Android 8.0 or later",
-    "genre": ["Arcade", "Retro", "Action", "Offline Game"],
-    "playMode": "SinglePlayer",
-    "downloadUrl": "https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "FlutterFever",
-      "email": "theflutterfever@gmail.com"
-    },
-    "url": "https://coderbaba0.github.io/retrosnake/",
-    "image": "https://coderbaba0.github.io/retrosnake/assets/images/01-retro-snake-reborn-dragon.png"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://coderbaba0.github.io/retrosnake/#publisher",
+        "name": "FlutterFever",
+        "url": "https://flutterfever.com",
+        "email": "theflutterfever@gmail.com",
+        "sameAs": [
+          "https://flutterfever.com",
+          "https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://coderbaba0.github.io/retrosnake/#website",
+        "url": "https://coderbaba0.github.io/retrosnake/",
+        "name": "Retro Snake: Serpent Odyssey",
+        "alternateName": ["Retro Snake", "Serpent Odyssey Android"],
+        "publisher": { "@id": "https://coderbaba0.github.io/retrosnake/#publisher" }
+      },
+      {
+        "@type": "VideoGame",
+        "@id": "https://coderbaba0.github.io/retrosnake/#game",
+        "name": "Retro Snake: Serpent Odyssey",
+        "description": "100% offline 2.5D arcade snake game for Android featuring 6 living worlds, 30 handcrafted campaign levels, 12 unlockable serpents, Ghost Replay racing, and zero ads.",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Arcade",
+        "gamePlatform": "Android",
+        "operatingSystem": "Android 8.0 or later",
+        "softwareVersion": "1.0.0",
+        "genre": ["Arcade", "Retro", "Action", "Offline Game"],
+        "playMode": "SinglePlayer",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake",
+        "featureList": [
+          "6 Living 2.5D Worlds and 30 Campaign Levels",
+          "12 Unlockable Serpent Heroes with Custom Coat Skins",
+          "Ghost Replay Racing Against Personal Best Runs",
+          "6 Playable Arcade Modes including Classic 1997",
+          "100% Offline Gameplay with Zero Ads"
+        ],
+        "screenshot": [
+          "https://coderbaba0.github.io/retrosnake/assets/images/01-retro-snake-reborn-dragon.png",
+          "https://coderbaba0.github.io/retrosnake/assets/images/02-eat-grow-survive-dragon.png",
+          "https://coderbaba0.github.io/retrosnake/assets/images/03-30-levels-7-worlds-dragon.png",
+          "https://coderbaba0.github.io/retrosnake/assets/images/05-unlock-12-snakes-dragon.png"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "publisher": { "@id": "https://coderbaba0.github.io/retrosnake/#publisher" },
+        "url": "https://coderbaba0.github.io/retrosnake/",
+        "image": "https://coderbaba0.github.io/retrosnake/assets/images/01-retro-snake-reborn-dragon.png"
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://coderbaba0.github.io/retrosnake/#sitenav",
+        "name": "Retro Snake Official Navigation",
+        "itemListElement": [
+          { "@type": "SiteNavigationElement", "position": 1, "name": "Worlds & 30 Levels", "description": "Explore 6 living worlds from Green Valley to Cosmic Arena", "url": "https://coderbaba0.github.io/retrosnake/worlds.html" },
+          { "@type": "SiteNavigationElement", "position": 2, "name": "12 Serpent Heroes", "description": "Unlock Classic Pixel to Celestial Dragon skins", "url": "https://coderbaba0.github.io/retrosnake/serpents.html" },
+          { "@type": "SiteNavigationElement", "position": 3, "name": "Game Modes & Controls", "description": "Classic 1997, Endless, Time Attack, Puzzle & Pro Controls", "url": "https://coderbaba0.github.io/retrosnake/modes.html" },
+          { "@type": "SiteNavigationElement", "position": 4, "name": "Offline Snake Without Wi-Fi", "description": "Zero ads offline arcade gameplay guide for Android", "url": "https://coderbaba0.github.io/retrosnake/offline-snake-game.html" },
+          { "@type": "SiteNavigationElement", "position": 5, "name": "Pro Tips & Level 30 Guide", "description": "Strategies to unlock Celestial Dragon and master bosses", "url": "https://coderbaba0.github.io/retrosnake/pro-tips-guide.html" },
+          { "@type": "SiteNavigationElement", "position": 6, "name": "Download on Google Play", "description": "Install Retro Snake Android package com.flutterfever.retro_snake", "url": "https://coderbaba0.github.io/retrosnake/download.html" },
+          { "@type": "SiteNavigationElement", "position": 7, "name": "Privacy Policy", "description": "Official Play Store zero data collection policy", "url": "https://coderbaba0.github.io/retrosnake/privacy.html" }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -78,6 +131,7 @@
         <a href="serpents.html">12 Serpents</a>
         <a href="modes.html">Modes</a>
         <a href="screenshots.html">Gallery</a>
+        <a href="pro-tips-guide.html">Guides</a>
         <a href="upcoming.html">AI Lab</a>
         <a href="faq.html">FAQ</a>
         <a href="privacy.html">Privacy</a>
@@ -138,7 +192,6 @@
           </div>
         </div>
 
-        <!-- Clean Single-Card Showcase with Subtle Fire Embers & Bottom Controls (Zero Overlapping Ghosts) -->
         <div class="poster-stage" data-poster-reel>
           <div class="fire-aura" aria-hidden="true"></div>
           <canvas id="device-fire" aria-hidden="true"></canvas>
@@ -302,7 +355,7 @@
             <p class="eyebrow"><span class="dot"></span> Console-Grade Engine</p>
             <h2>Built for High-Speed Mastery</h2>
           </div>
-          <a class="btn btn-secondary" href="modes.html">All Modes &amp; Controls</a>
+          <a class="btn btn-secondary" href="pro-tips-guide.html">Player Guides</a>
         </div>
         <div class="grid-4">
           <article class="card">
@@ -323,15 +376,15 @@
             <div class="card-icon ember">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 11-12 0c0-3 1.5-5.5 3.5-7.5 0 2 1 3 2.5 3C11 6.5 11.5 4.5 12 2z"/></svg>
             </div>
-            <h3>Save Anytime</h3>
-            <p>Exit safely mid-stage &mdash; your exact board coordinates checkpoint locally.</p>
+            <h3>100% Offline</h3>
+            <p>Play anytime without Wi-Fi. Learn how checkpoints work in our <a href="offline-snake-game.html" style="color:var(--venom); text-decoration:underline;">Offline Guide</a>.</p>
           </article>
           <article class="card">
             <div class="card-icon violet">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
             <h3>Zero Tracking</h3>
-            <p>100% offline arcade with no ads. Review our <a href="privacy.html" style="color:var(--venom); text-decoration:underline;">Privacy Policy</a>.</p>
+            <p>No ads or third-party trackers. Review our <a href="privacy.html" style="color:var(--venom); text-decoration:underline;">Privacy Policy</a>.</p>
           </article>
         </div>
       </div>
@@ -367,34 +420,39 @@
             <span>RETRO <span class="accent">SNAKE</span></span>
           </a>
           <p style="color:var(--muted); font-size:0.9rem; margin-top:12px;">
-            Retro Snake: Serpent Odyssey by <strong>FlutterFever</strong>.<br />
+            Retro Snake: Serpent Odyssey by <strong><a href="https://flutterfever.com" target="_blank" rel="noopener noreferrer" style="color:var(--venom); text-decoration:underline;">FlutterFever</a></strong>.<br />
             Offline 2.5D arcade snake game for Android (<code>com.flutterfever.retro_snake</code>).
           </p>
         </div>
         <div class="footer-col">
-          <h4>Explore</h4>
+          <h4>Explore Game</h4>
           <a href="index.html">Overview</a>
           <a href="worlds.html">Worlds &amp; 30 Levels</a>
           <a href="serpents.html">12 Serpent Heroes</a>
           <a href="modes.html">Modes &amp; Controls</a>
+          <a href="screenshots.html">Screenshot Gallery</a>
         </div>
         <div class="footer-col">
-          <h4>Showcase</h4>
-          <a href="screenshots.html">Screenshot Gallery</a>
+          <h4>Game Guides</h4>
+          <a href="offline-snake-game.html">Offline Snake No Ads</a>
+          <a href="classic-1997-snake-reborn.html">Classic 1997 Reborn</a>
+          <a href="powerups-and-ghost-racing.html">Power-Ups &amp; Ghost Race</a>
+          <a href="pro-tips-guide.html">Pro Tips &amp; Level 30</a>
           <a href="upcoming.html">AI Lab &amp; Upcoming</a>
+        </div>
+        <div class="footer-col">
+          <h4>Studio &amp; Play Store</h4>
+          <a href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer">Open on Google Play</a>
+          <a href="https://flutterfever.com" target="_blank" rel="noopener noreferrer">FlutterFever.com</a>
           <a href="download.html">Android Specs</a>
           <a href="faq.html">Player FAQ</a>
-        </div>
-        <div class="footer-col">
-          <h4>Legal &amp; Play Store</h4>
           <a href="privacy.html">Privacy Policy</a>
-          <a href="https://play.google.com/store/apps/details?id=com.flutterfever.retro_snake" target="_blank" rel="noopener noreferrer">Open on Google Play</a>
           <a href="mailto:theflutterfever@gmail.com">theflutterfever@gmail.com</a>
           <a href="sitemap.xml">XML Sitemap</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Retro Snake: Serpent Odyssey &middot; FlutterFever</span>
+        <span>Retro Snake: Serpent Odyssey &middot; <a href="https://flutterfever.com" target="_blank" rel="noopener noreferrer" style="color:var(--text);">FlutterFever.com</a></span>
         <span>Offline Arcade &middot; Zero Ads &middot; Zero Data Collection</span>
       </div>
     </div>
