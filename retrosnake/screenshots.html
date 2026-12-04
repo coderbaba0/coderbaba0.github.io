@@ -25,15 +25,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=7" />
-  <script src="assets/site.js?v=7" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=8" />
+  <script src="assets/site.js?v=8" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Retro Snake Home", "item": "https://coderbaba0.github.io/retrosnake/" },
-      { "@type": "ListItem", "position": 2, "name": "Screenshots Gallery", "item": "https://coderbaba0.github.io/retrosnake/screenshots.html" }
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Retro Snake Home", "item": "https://coderbaba0.github.io/retrosnake/" },
+          { "@type": "ListItem", "position": 2, "name": "Screenshots Gallery", "item": "https://coderbaba0.github.io/retrosnake/screenshots.html" }
+        ]
+      },
+      {
+        "@type": "VideoObject",
+        "name": "Retro Snake: Serpent Odyssey Official Gameplay Trailer",
+        "description": "Official Android gameplay trailer showing 2.5D worlds, 12 unlockable dragons, power-ups, and offline arcade levels.",
+        "thumbnailUrl": "https://img.youtube.com/vi/METqSYiybyo/hqdefault.jpg",
+        "embedUrl": "https://www.youtube.com/embed/METqSYiybyo",
+        "contentUrl": "https://www.youtube.com/watch?v=METqSYiybyo"
+      }
     ]
   }
   </script>
@@ -277,6 +289,30 @@
               <p>Deep nebula voids and dual-portal orbital mastery stages.</p>
             </div>
           </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="official-trailer" class="section" style="padding-top:16px;" data-reveal>
+      <div class="container">
+        <div class="trailer-shell">
+          <div class="section-header" style="margin-bottom:20px;">
+            <div>
+              <p class="eyebrow"><span class="dot"></span> Official Video Showcase</p>
+              <h2 style="margin-bottom:4px;">Watch Retro Snake: Serpent Odyssey Trailer</h2>
+              <p style="margin:0; color:var(--muted); font-size:0.94rem;">See real 2.5D arena gameplay, portals, power-ups, and 12 dragon skins in motion.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://www.youtube.com/watch?v=METqSYiybyo" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          </div>
+          <div class="trailer-embed">
+            <iframe
+              src="https://www.youtube.com/embed/METqSYiybyo?rel=0"
+              title="Retro Snake: Serpent Odyssey Official Gameplay Trailer"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
           </div>
         </div>
       </div>
