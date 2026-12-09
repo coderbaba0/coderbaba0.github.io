@@ -249,9 +249,9 @@
   });
 
   const fighters = [
-    { x: (w || 1200) * 0.22, y: (h || 800) * 0.65, angle: -0.7, speed: 2.35, size: 78, imgIdx: 0, targetIdx: 1, trail: [], missileCd: 55, bombCd: 110, glow: '#22d3ee' },
-    { x: (w || 1200) * 0.72, y: (h || 800) * 0.32, angle: 2.1, speed: 2.15, size: 72, imgIdx: 2, targetIdx: 0, trail: [], missileCd: 90, bombCd: 145, glow: '#fb7185' },
-    { x: (w || 1200) * 0.50, y: (h || 800) * 0.80, angle: -1.4, speed: 2.45, size: 68, imgIdx: 1, targetIdx: 1, trail: [], missileCd: 72, bombCd: 130, glow: '#facc15' },
+    { x: (w || 1200) * 0.22, y: (h || 800) * 0.65, angle: -0.7, speed: 2.35, size: 112, imgIdx: 0, targetIdx: 1, trail: [], missileCd: 55, bombCd: 110, glow: '#22d3ee' },
+    { x: (w || 1200) * 0.72, y: (h || 800) * 0.32, angle: 2.1, speed: 2.15, size: 104, imgIdx: 2, targetIdx: 0, trail: [], missileCd: 90, bombCd: 145, glow: '#fb7185' },
+    { x: (w || 1200) * 0.50, y: (h || 800) * 0.80, angle: -1.4, speed: 2.45, size: 98, imgIdx: 1, targetIdx: 1, trail: [], missileCd: 72, bombCd: 130, glow: '#facc15' },
   ];
 
   const missiles = [];
@@ -325,12 +325,36 @@
       ctx.restore();
     }
 
-    // Update & draw 3 dogfighting hero jets
+    // Update & draw 3 dogfighting hero jets (loose wide-radius cursor magnetism, stay far from cursor)
+    const keepAwayRadius = Math.max(280, Math.min(w, h) * 0.38);
     for (let idx = 0; idx < fighters.length; idx++) {
       const f = fighters[idx];
       const target = fighters[f.targetIdx];
 
-      const desired = Math.atan2(target.y - f.y, target.x - f.x) + Math.sin(performance.now() * 0.001 + idx) * 0.35;
+      let desired = Math.atan2(target.y - f.y, target.x - f.x) + Math.sin(performance.now() * 0.001 + idx) * 0.35;
+
+      if (curX > 0 && curY > 0) {
+        const cdx = curX - f.x;
+        const cdy = curY - f.y;
+        const cDist = Math.hypot(cdx, cdy);
+        const toCursor = Math.atan2(cdy, cdx);
+
+        if (cDist < keepAwayRadius) {
+          // Inside wide perimeter: gently peel away & orbit so jets stay far from cursor while fighting
+          const awayAngle = toCursor + Math.PI + (idx % 2 === 0 ? 0.55 : -0.55);
+          let ad = awayAngle - desired;
+          while (ad > Math.PI) ad -= Math.PI * 2;
+          while (ad < -Math.PI) ad += Math.PI * 2;
+          desired += ad * 0.65;
+        } else if (cDist > keepAwayRadius + 90) {
+          // Very weak magnetic pull when far away so they loosely skirmish around the cursor's broad zone
+          let md = toCursor - desired;
+          while (md > Math.PI) md -= Math.PI * 2;
+          while (md < -Math.PI) md += Math.PI * 2;
+          desired += md * 0.14;
+        }
+      }
+
       let diff = desired - f.angle;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
@@ -339,14 +363,14 @@
       f.x += Math.cos(f.angle) * f.speed;
       f.y += Math.sin(f.angle) * f.speed;
 
-      const pad = 70;
+      const pad = 90;
       if (f.x < -pad) { f.x = w + pad; f.trail.length = 0; }
       if (f.x > w + pad) { f.x = -pad; f.trail.length = 0; }
       if (f.y < -pad) { f.y = h + pad; f.trail.length = 0; }
       if (f.y > h + pad) { f.y = -pad; f.trail.length = 0; }
 
       f.trail.push({ x: f.x, y: f.y });
-      if (f.trail.length > 24) f.trail.shift();
+      if (f.trail.length > 26) f.trail.shift();
 
       if (f.trail.length > 2) {
         ctx.save();
@@ -354,8 +378,8 @@
           const p0 = f.trail[t - 1];
           const p1 = f.trail[t];
           ctx.strokeStyle = f.glow;
-          ctx.globalAlpha = (t / f.trail.length) * 0.34;
-          ctx.lineWidth = (t / f.trail.length) * 4.2;
+          ctx.globalAlpha = (t / f.trail.length) * 0.36;
+          ctx.lineWidth = (t / f.trail.length) * 5.0;
           ctx.beginPath();
           ctx.moveTo(p0.x, p0.y);
           ctx.lineTo(p1.x, p1.y);
@@ -369,8 +393,8 @@
       if (f.missileCd <= 0) {
         f.missileCd = 115 + Math.floor(Math.random() * 75);
         missiles.push({
-          x: f.x + Math.cos(f.angle) * 26,
-          y: f.y + Math.sin(f.angle) * 26,
+          x: f.x + Math.cos(f.angle) * 36,
+          y: f.y + Math.sin(f.angle) * 36,
           angle: f.angle,
           speed: 5.4,
           targetIdx: f.targetIdx,
@@ -389,7 +413,7 @@
         f.bombCd = 165 + Math.floor(Math.random() * 90);
         bombs.push({
           x: f.x,
-          y: f.y + 10,
+          y: f.y + 12,
           vx: Math.cos(f.angle) * 1.1,
           vy: 2.8,
           life: 62 + Math.floor(Math.random() * 25),
@@ -401,19 +425,19 @@
       ctx.translate(f.x, f.y);
       ctx.rotate(f.angle + Math.PI / 2);
 
-      ctx.globalAlpha = 0.72;
-      const flameLen = 14 + Math.random() * 8;
+      ctx.globalAlpha = 0.74;
+      const flameLen = 18 + Math.random() * 10;
       const grad = ctx.createLinearGradient(0, f.size * 0.25, 0, f.size * 0.25 + flameLen);
       grad.addColorStop(0, '#ffffff');
       grad.addColorStop(0.45, f.glow);
       grad.addColorStop(1, 'transparent');
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.ellipse(-9, f.size * 0.34, 3.6, flameLen * 0.55, 0, 0, Math.PI * 2);
-      ctx.ellipse(9, f.size * 0.34, 3.6, flameLen * 0.55, 0, 0, Math.PI * 2);
+      ctx.ellipse(-13, f.size * 0.34, 4.6, flameLen * 0.58, 0, 0, Math.PI * 2);
+      ctx.ellipse(13, f.size * 0.34, 4.6, flameLen * 0.58, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.globalAlpha = 0.68;
+      ctx.globalAlpha = 0.72;
       if (img && img.complete && img.naturalWidth > 0) {
         ctx.drawImage(img, -f.size / 2, -f.size / 2, f.size, f.size);
       }
@@ -470,8 +494,8 @@
       ctx.restore();
 
       const dist = tgt ? Math.hypot(tgt.x - m.x, tgt.y - m.y) : 999;
-      if (dist < 28 || m.life <= 0) {
-        spawnExplosion(m.x, m.y, dist < 28 ? 1.15 : 0.85);
+      if (dist < 36 || m.life <= 0) {
+        spawnExplosion(m.x, m.y, dist < 36 ? 1.25 : 0.9);
         missiles.splice(i, 1);
       }
     }

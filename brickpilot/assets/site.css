@@ -2045,7 +2045,7 @@ body::before {
 .poster-card {
   align-self: center !important;
   height: auto !important;
-  border-radius: 22px !important;
+  border-radius: 10px !important;
 }
 
 .poster-left {
@@ -2095,26 +2095,40 @@ body::before {
 
 /* Comprehensive Mobile Responsiveness for All Pages */
 @media (max-width: 960px) {
-  .hero { padding: 34px 0 28px !important; }
-  .hero-grid { grid-template-columns: 1fr !important; text-align: center; }
+  .hero { padding: 32px 0 26px !important; }
+  .hero-grid { grid-template-columns: 1fr !important; text-align: center; gap: 24px !important; }
+  .hero-grid > div { min-width: 0; }
+  .hero-grid .lead { margin: 0 auto 18px !important; }
   .hero-grid .btn-row { justify-content: center; }
-  .poster-fan-stage { min-height: 360px !important; }
-  .poster-left { width: 150px !important; }
-  .poster-center { width: 192px !important; }
-  .poster-right { width: 150px !important; }
+  .poster-fan-stage { min-height: 340px !important; overflow: hidden; }
+  .poster-left { width: 146px !important; }
+  .poster-center { width: 186px !important; }
+  .poster-right { width: 146px !important; }
 }
 
 @media (max-width: 640px) {
-  h1 { font-size: clamp(1.7rem, 7.5vw, 2.3rem) !important; }
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr !important; }
-  .stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
-  .stat-card { padding: 8px 6px !important; }
-  .stat-card .num { font-size: 0.9rem !important; }
-  .stat-card .lbl { font-size: 0.66rem !important; }
-  .poster-fan-stage { min-height: 280px !important; }
-  .poster-left { width: 112px !important; }
-  .poster-center { width: 148px !important; }
-  .poster-right { width: 112px !important; }
+  .container { width: calc(100% - 24px) !important; }
+  .section { padding: 34px 0 !important; }
+  h1 { font-size: clamp(1.65rem, 7.2vw, 2.2rem) !important; }
+  h2 { font-size: clamp(1.32rem, 5.5vw, 1.75rem) !important; }
+  .lead { font-size: 0.94rem !important; line-height: 1.56 !important; margin: 0 auto 18px !important; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr !important; gap: 12px !important; }
+  .card { padding: 16px !important; border-radius: 12px !important; }
+  .card h3 { font-size: 1rem !important; margin-bottom: 6px !important; }
+  .card p { font-size: 0.88rem !important; line-height: 1.52 !important; }
+  .cta-takeoff-card { padding: 18px !important; justify-content: center !important; text-align: center !important; gap: 14px !important; }
+  .cta-takeoff-card .btn-row { justify-content: center !important; }
+  .stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; margin-top: 16px !important; }
+  .stat-card { padding: 9px 6px !important; border-radius: 10px !important; }
+  .stat-card .num { font-size: 0.92rem !important; }
+  .stat-card .lbl { font-size: 0.66rem !important; line-height: 1.25 !important; }
+  .poster-fan-stage { min-height: 245px !important; padding: 10px 0 6px !important; overflow: hidden; }
+  .poster-card { border-radius: 8px !important; }
+  .poster-left { width: 108px !important; }
+  .poster-center { width: 142px !important; }
+  .poster-right { width: 108px !important; }
+  .site-footer { margin-top: 30px !important; padding: 34px 0 22px !important; }
+  .footer-bottom { flex-direction: column; text-align: center; gap: 8px; font-size: 0.8rem; }
   .audio-hud-btn { right: 12px; bottom: 12px; padding: 7px 11px; font-size: 0.66rem; }
 }
 
