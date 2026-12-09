@@ -1836,3 +1836,140 @@ body::before {
   .poster-center { width: 146px; }
   .poster-right { width: 112px; transform: rotateY(-16deg) rotateZ(6deg) translate(-16px, 12px); }
 }
+
+
+/* =========================================================
+   MODERN ANDROID 3D TILTED GALLERY MOCKUPS & AUDIO HUD
+   ========================================================= */
+.audio-hud-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  background: rgba(6, 10, 20, 0.88);
+  backdrop-filter: blur(10px);
+  color: #e2e8f0;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.audio-hud-btn:hover {
+  transform: translateY(-2px);
+  border-color: #22d3ee;
+  box-shadow: 0 12px 28px rgba(34, 211, 238, 0.28);
+}
+
+.audio-hud-btn .audio-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.audio-hud-btn.active .audio-dot {
+  background: #22d3ee;
+  box-shadow: 0 0 10px #22d3ee;
+  animation: pulseAudioDot 1.3s ease-in-out infinite;
+}
+
+@keyframes pulseAudioDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.65; }
+}
+
+/* Upgraded S24 / Pixel Titanium Bezel + Dynamic 3D Gaming Tilt Animation */
+.grid-4 {
+  perspective: 1200px;
+}
+
+.shot-card.phone-frame {
+  position: relative;
+  max-width: 232px;
+  margin: 0 auto;
+  background: linear-gradient(150deg, #2b364d 0%, #0a0f1d 45%, #1c273d 100%) !important;
+  border-radius: 30px !important;
+  padding: 9px !important;
+  border: 1.5px solid rgba(34, 211, 238, 0.44) !important;
+  box-shadow:
+    0 26px 52px rgba(0, 0, 0, 0.82),
+    0 0 22px rgba(34, 211, 238, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+  transform-style: preserve-3d;
+}
+
+/* Punch-hole camera & metallic side buttons */
+.shot-card.phone-frame::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #334155, #020617 70%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: 4;
+}
+
+.shot-card.phone-frame::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 86px;
+  width: 3px;
+  height: 44px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #475569, #1e293b);
+}
+
+.shot-card.phone-frame img {
+  border-radius: 22px !important;
+}
+
+.grid-4 .shot-card.phone-frame:nth-child(odd) {
+  animation: phoneFloatBankL 5.6s ease-in-out infinite;
+}
+
+.grid-4 .shot-card.phone-frame:nth-child(even) {
+  animation: phoneFloatBankR 5.6s ease-in-out infinite;
+  animation-delay: -2.8s;
+}
+
+.hero-grid .shot-card.phone-frame {
+  animation: phoneFloatHero 5.2s ease-in-out infinite;
+}
+
+@keyframes phoneFloatBankL {
+  0%, 100% { transform: perspective(1000px) rotateY(9deg) rotateX(3deg) rotateZ(-2deg) translateY(0px); }
+  50% { transform: perspective(1000px) rotateY(4deg) rotateX(5deg) rotateZ(-0.5deg) translateY(-10px); }
+}
+
+@keyframes phoneFloatBankR {
+  0%, 100% { transform: perspective(1000px) rotateY(-9deg) rotateX(3deg) rotateZ(2deg) translateY(-6px); }
+  50% { transform: perspective(1000px) rotateY(-4deg) rotateX(5deg) rotateZ(0.5deg) translateY(4px); }
+}
+
+@keyframes phoneFloatHero {
+  0%, 100% { transform: perspective(1100px) rotateY(-10deg) rotateX(4deg) rotateZ(1.5deg) translateY(0px); }
+  50% { transform: perspective(1100px) rotateY(-5deg) rotateX(2deg) rotateZ(0deg) translateY(-10px); }
+}
+
+.shot-card.phone-frame:hover {
+  animation-play-state: paused !important;
+  transform: perspective(1100px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) translateY(-10px) scale(1.06) !important;
+  border-color: #22d3ee !important;
+  box-shadow: 0 34px 66px rgba(0, 0, 0, 0.92), 0 0 34px rgba(34, 211, 238, 0.36) !important;
+  z-index: 6;
+}
