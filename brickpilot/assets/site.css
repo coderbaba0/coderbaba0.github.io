@@ -1723,3 +1723,116 @@ dialog.lightbox img {
   aspect-ratio: 9 / 20;
   object-fit: cover;
 }
+
+
+/* =========================================================
+   FULL-PAGE LOW-OPACITY BACKDROP, BOTTOM-LINE NAV & 3-POSTER FAN
+   ========================================================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background: url("images/001.png") center center / cover no-repeat;
+  opacity: 0.085;
+  filter: saturate(1.2) blur(1px);
+  pointer-events: none;
+}
+
+/* Tactical Bottom-Indicator Nav Links */
+.nav-links {
+  gap: 6px !important;
+}
+
+.nav-links a {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 6px 6px 0 0 !important;
+  border-bottom: 2px solid transparent !important;
+  padding: 8px 10px !important;
+  font-size: 0.84rem !important;
+  transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: #ffffff !important;
+  background: linear-gradient(180deg, transparent 0%, rgba(34, 211, 238, 0.10) 100%) !important;
+  border-bottom: 2px solid #22d3ee !important;
+  box-shadow: 0 6px 14px -6px rgba(34, 211, 238, 0.75) !important;
+}
+
+/* Hero 3-Poster Tilted 3D Mockup Fan (002 · 001 · 003) */
+.poster-fan-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 410px;
+  perspective: 1300px;
+  padding: 16px 4px;
+}
+
+.poster-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid rgba(34, 211, 238, 0.38);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.82);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  background: #040711;
+}
+
+.poster-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.poster-left {
+  width: 175px;
+  transform: rotateY(22deg) rotateZ(-7deg) translate(26px, 18px);
+  z-index: 1;
+  opacity: 0.92;
+}
+
+.poster-center {
+  width: 215px;
+  transform: translateZ(56px);
+  z-index: 3;
+  border-color: rgba(34, 211, 238, 0.75);
+  box-shadow:
+    0 30px 68px rgba(0, 0, 0, 0.9),
+    0 0 38px rgba(34, 211, 238, 0.3);
+}
+
+.poster-right {
+  width: 175px;
+  transform: rotateY(-22deg) rotateZ(7deg) translate(-26px, 18px);
+  z-index: 1;
+  opacity: 0.92;
+}
+
+.poster-left:hover {
+  transform: rotateY(8deg) rotateZ(-2deg) translate(14px, 0) scale(1.05);
+  z-index: 4;
+  border-color: #22d3ee;
+}
+
+.poster-center:hover {
+  transform: translateZ(72px) translateY(-6px) scale(1.04);
+}
+
+.poster-right:hover {
+  transform: rotateY(-8deg) rotateZ(2deg) translate(-14px, 0) scale(1.05);
+  z-index: 4;
+  border-color: #22d3ee;
+}
+
+@media (max-width: 640px) {
+  .poster-fan-stage { min-height: 290px; }
+  .poster-left { width: 112px; transform: rotateY(16deg) rotateZ(-6deg) translate(16px, 12px); }
+  .poster-center { width: 146px; }
+  .poster-right { width: 112px; transform: rotateY(-16deg) rotateZ(6deg) translate(-16px, 12px); }
+}
