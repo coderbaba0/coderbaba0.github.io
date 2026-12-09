@@ -164,46 +164,75 @@
   }
 
   // =========================================================
-  // 3. CUSTOM FIGHTER JET CURSOR + EXHAUST FLAME TRAIL
+  // 3. SMOOTH INLINE SVG FIGHTER JET CURSOR + MOVE-ONLY FLAME TRAIL
   // =========================================================
   const cursorFlames = [];
   const isFinePointer = window.matchMedia('(pointer: fine)').matches;
   let cursorJet = null;
   let curX = -100;
   let curY = -100;
+  let renderX = -100;
+  let renderY = -100;
   let curAngle = -0.35;
+  let renderAngle = -0.35;
+  let isHoveringLink = false;
+  let lastMoveTime = 0;
 
   if (isFinePointer) {
     document.body.classList.add('has-jet-cursor');
-    cursorJet = document.createElement('img');
-    cursorJet.src = 'assets/images/omega_valkyrie.png';
-    cursorJet.alt = '';
+    cursorJet = document.createElement('div');
     cursorJet.className = 'jet-cursor';
     cursorJet.setAttribute('aria-hidden', 'true');
+    cursorJet.innerHTML = `
+      <svg viewBox="0 0 36 36" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="jet-wing" d="M18 2L22.5 13L33 21.5L31.5 24.5L21.5 21L20 29L24.5 32.5V34.5L18 32.5L11.5 34.5V32.5L16 29L14.5 21L4.5 24.5L3 21.5L13.5 13L18 2Z" stroke-width="1.4" stroke-linejoin="round"/>
+        <path class="jet-cockpit" d="M18 7.5L20 14.5L18 18L16 14.5L18 7.5Z"/>
+        <path class="jet-trim" d="M18 2V11M11 18L15.5 19.5M25 18L20.5 19.5" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>`;
     document.body.appendChild(cursorJet);
+
+    const interactiveSelector = 'a, button, .card, .poster-card, .shot-card, [data-lightbox], summary, .filter-pill, .reel-btn, .reel-dot';
 
     window.addEventListener('pointermove', (e) => {
       const dx = e.clientX - curX;
       const dy = e.clientY - curY;
-      if (Math.hypot(dx, dy) > 2.5 && curX > 0) {
+      const dist = Math.hypot(dx, dy);
+
+      const overInteractive = Boolean(e.target && e.target.closest && e.target.closest(interactiveSelector));
+      if (overInteractive !== isHoveringLink) {
+        isHoveringLink = overInteractive;
+        cursorJet.classList.toggle('is-hover', isHoveringLink);
+      }
+
+      if (dist > 1.8 && curX > 0) {
         curAngle = Math.atan2(dy, dx) + Math.PI / 2;
-        // Spawn glowing flame sparks at the jet tail behind cursor
-        for (let k = 0; k < 2; k++) {
-          cursorFlames.push({
-            x: e.clientX - Math.cos(curAngle - Math.PI / 2) * 14 + (Math.random() - 0.5) * 5,
-            y: e.clientY - Math.sin(curAngle - Math.PI / 2) * 14 + (Math.random() - 0.5) * 5,
-            vx: -Math.cos(curAngle - Math.PI / 2) * (1.2 + Math.random()) + (Math.random() - 0.5) * 0.6,
-            vy: -Math.sin(curAngle - Math.PI / 2) * (1.2 + Math.random()) + (Math.random() - 0.5) * 0.6,
-            r: 3.2 + Math.random() * 2.8,
-            life: 20,
-            color: Math.random() > 0.35 ? '#f97316' : '#22d3ee',
-          });
+        lastMoveTime = performance.now();
+
+        // Emit exhaust flames ONLY while actively moving and NOT hovering over a link/button
+        if (!isHoveringLink && dist > 2.4) {
+          const tailAngle = curAngle - Math.PI / 2;
+          for (let k = 0; k < 2; k++) {
+            cursorFlames.push({
+              x: e.clientX - Math.cos(tailAngle) * 14 + (Math.random() - 0.5) * 4,
+              y: e.clientY - Math.sin(tailAngle) * 14 + (Math.random() - 0.5) * 4,
+              vx: -Math.cos(tailAngle) * (1.3 + Math.random()) + (Math.random() - 0.5) * 0.5,
+              vy: -Math.sin(tailAngle) * (1.3 + Math.random()) + (Math.random() - 0.5) * 0.5,
+              r: 3.0 + Math.random() * 2.4,
+              life: 18,
+              color: Math.random() > 0.35 ? '#f97316' : '#22d3ee',
+            });
+          }
         }
+      }
+
+      if (curX < 0) {
+        renderX = e.clientX;
+        renderY = e.clientY;
+        renderAngle = curAngle;
       }
       curX = e.clientX;
       curY = e.clientY;
       cursorJet.style.opacity = '1';
-      cursorJet.style.transform = `translate3d(${curX - 17}px, ${curY - 17}px, 0) rotate(${curAngle}rad)`;
     }, { passive: true });
 
     document.addEventListener('mouseleave', () => {
@@ -305,6 +334,18 @@
   function frame() {
     ctx.clearRect(0, 0, w, h);
     drawPerspectiveGrid();
+
+    // Smoothly interpolate SVG jet cursor transform inside rAF for zero-jank 60/120fps motion
+    if (cursorJet && curX > 0) {
+      renderX += (curX - renderX) * 0.45;
+      renderY += (curY - renderY) * 0.45;
+      let aDiff = curAngle - renderAngle;
+      while (aDiff > Math.PI) aDiff -= Math.PI * 2;
+      while (aDiff < -Math.PI) aDiff += Math.PI * 2;
+      renderAngle += aDiff * 0.28;
+      const hoverScale = isHoveringLink ? 1.12 : 1;
+      cursorJet.style.transform = `translate3d(${renderX - 16}px, ${renderY - 16}px, 0) rotate(${renderAngle}rad) scale(${hoverScale})`;
+    }
 
     // Draw cursor jet exhaust flames
     for (let i = cursorFlames.length - 1; i >= 0; i--) {
