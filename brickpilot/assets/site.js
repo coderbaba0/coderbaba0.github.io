@@ -1,6 +1,6 @@
 (() => {
   // =========================================================
-  // 1. BATTLEFIELD BGM + JET ENGINE + LASER YOUN + CLICK SFX
+  // 1. SLOW ECHOEY AMBIENT BGM + SOFT JET HUM + GENTLE CLICK SFX
   // =========================================================
   let audioMuted = localStorage.getItem('bp_sound_muted') === '1';
   let audioUnlocked = false;
@@ -8,11 +8,73 @@
 
   const bgmAudio = new Audio('assets/audio/bgm_battlefield.mp3');
   bgmAudio.loop = true;
-  bgmAudio.volume = 0.14;
+  bgmAudio.playbackRate = 0.80;
+  if ('preservesPitch' in bgmAudio) bgmAudio.preservesPitch = true;
+  bgmAudio.volume = 0.06;
+
+  // Web Audio API warm low-pass + spacious echo chain for slow ambient BGM
+  let audioCtx = null;
+  let echoSetupDone = false;
+  function setupSlowEchoBgm() {
+    if (echoSetupDone) {
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return;
+    }
+    echoSetupDone = true;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioCtx = new Ctx();
+      const src = audioCtx.createMediaElementSource(bgmAudio);
+
+      const warmFilter = audioCtx.createBiquadFilter();
+      warmFilter.type = 'lowpass';
+      warmFilter.frequency.value = 1150;
+
+      const dryGain = audioCtx.createGain();
+      dryGain.gain.value = 0.65;
+
+      const delay = audioCtx.createDelay(2.0);
+      delay.delayTime.value = 0.42;
+
+      const echoFeedback = audioCtx.createGain();
+      echoFeedback.gain.value = 0.38;
+
+      const echoTone = audioCtx.createBiquadFilter();
+      echoTone.type = 'lowpass';
+      echoTone.frequency.value = 820;
+
+      const wetGain = audioCtx.createGain();
+      wetGain.gain.value = 0.50;
+
+      const masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.72;
+
+      // Bgm -> warmFilter -> dry -> master
+      src.connect(warmFilter);
+      warmFilter.connect(dryGain);
+      dryGain.connect(masterGain);
+
+      // Echo feedback loop -> wet -> master
+      warmFilter.connect(delay);
+      delay.connect(echoTone);
+      echoTone.connect(echoFeedback);
+      echoFeedback.connect(delay);
+      delay.connect(wetGain);
+      wetGain.connect(masterGain);
+
+      masterGain.connect(audioCtx.destination);
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    } catch (_) {}
+  }
 
   const engineAudio = new Audio('assets/audio/jet_engine.wav');
   engineAudio.loop = true;
-  engineAudio.volume = 0.05;
+  engineAudio.volume = 0.018;
 
   function playOneShot(src, volume) {
     if (audioMuted || !audioUnlocked) return;
@@ -25,6 +87,7 @@
 
   function startAmbientLoops() {
     if (audioMuted) return;
+    setupSlowEchoBgm();
     bgmAudio.play().then(() => {
       audioUnlocked = true;
       updateAudioBtn();
@@ -37,7 +100,7 @@
     try {
       audioUnlocked = true;
       const sfx = new Audio('assets/audio/ui_click.mp3');
-      sfx.volume = 0.28;
+      sfx.volume = 0.11;
       sfx.play().catch(() => {});
       if (bgmAudio.paused || engineAudio.paused) {
         startAmbientLoops();
@@ -289,9 +352,9 @@
 
   function spawnExplosion(x, y, scale = 1.0) {
     const now = performance.now();
-    if (now - lastSfxMs > 750) {
+    if (now - lastSfxMs > 2200) {
       lastSfxMs = now;
-      playOneShot('assets/audio/explosion.ogg', 0.12);
+      playOneShot('assets/audio/explosion.ogg', 0.038);
     }
     const sparks = Array.from({ length: 14 }, () => {
       const a = Math.random() * Math.PI * 2;
@@ -429,7 +492,7 @@
         ctx.restore();
       }
 
-      // Launch glowing homing missile + soft youn-youn laser / missile cue
+      // Launch glowing homing missile (visual only — no repetitive gun/youn audio)
       f.missileCd -= 1;
       if (f.missileCd <= 0) {
         f.missileCd = 115 + Math.floor(Math.random() * 75);
@@ -442,11 +505,6 @@
           life: 110,
           trail: [],
         });
-        const now = performance.now();
-        if (now - lastSfxMs > 850) {
-          lastSfxMs = now;
-          playOneShot(Math.random() > 0.45 ? 'assets/audio/laser_youn.wav' : 'assets/audio/missile_launch.mp3', 0.065);
-        }
       }
 
       f.bombCd -= 1;
