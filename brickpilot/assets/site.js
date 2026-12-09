@@ -1,14 +1,18 @@
 (() => {
   // =========================================================
-  // 1. REAL GAME AUDIO ENGINE (Jet Loop, Missiles, Explosions, UI Clicks)
+  // 1. BATTLEFIELD BGM + JET ENGINE + LASER YOUN + CLICK SFX
   // =========================================================
   let audioMuted = localStorage.getItem('bp_sound_muted') === '1';
   let audioUnlocked = false;
   let lastSfxMs = 0;
 
+  const bgmAudio = new Audio('assets/audio/bgm_battlefield.mp3');
+  bgmAudio.loop = true;
+  bgmAudio.volume = 0.14;
+
   const engineAudio = new Audio('assets/audio/jet_engine.wav');
   engineAudio.loop = true;
-  engineAudio.volume = 0.08;
+  engineAudio.volume = 0.05;
 
   function playOneShot(src, volume) {
     if (audioMuted || !audioUnlocked) return;
@@ -19,21 +23,29 @@
     } catch (_) {}
   }
 
+  function startAmbientLoops() {
+    if (audioMuted) return;
+    bgmAudio.play().then(() => {
+      audioUnlocked = true;
+      updateAudioBtn();
+    }).catch(() => {});
+    engineAudio.play().catch(() => {});
+  }
+
   function playUiClick() {
     if (audioMuted) return;
     try {
       audioUnlocked = true;
       const sfx = new Audio('assets/audio/ui_click.mp3');
-      sfx.volume = 0.24;
+      sfx.volume = 0.28;
       sfx.play().catch(() => {});
-      if (engineAudio.paused) {
-        engineAudio.play().catch(() => {});
+      if (bgmAudio.paused || engineAudio.paused) {
+        startAmbientLoops();
       }
     } catch (_) {}
     updateAudioBtn();
   }
 
-  // Inject floating Tactical Audio HUD toggle button
   const audioBtn = document.createElement('button');
   audioBtn.type = 'button';
   audioBtn.className = 'audio-hud-btn';
@@ -46,26 +58,18 @@
       audioBtn.innerHTML = '<span class="audio-dot"></span> AUDIO OFF';
     } else if (audioUnlocked) {
       audioBtn.classList.add('active');
-      audioBtn.innerHTML = '<span class="audio-dot"></span> AUDIO ON';
+      audioBtn.innerHTML = '<span class="audio-dot"></span> BGM · SFX ON';
     } else {
       audioBtn.classList.remove('active');
-      audioBtn.innerHTML = '<span class="audio-dot"></span> TAP FOR SFX';
+      audioBtn.innerHTML = '<span class="audio-dot"></span> TAP FOR BGM';
     }
   }
   updateAudioBtn();
 
-  function tryUnlockAudio() {
-    if (audioMuted || audioUnlocked) return;
-    engineAudio.play().then(() => {
-      audioUnlocked = true;
-      updateAudioBtn();
-    }).catch(() => {});
-  }
-
-  // Attempt immediate playback on load + unlock on first interaction
-  tryUnlockAudio();
-  ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
-    window.addEventListener(evt, tryUnlockAudio, { once: true, passive: true });
+  // Try immediate start + unlock on any first user interaction
+  startAmbientLoops();
+  ['pointerdown', 'click', 'keydown', 'touchstart'].forEach((evt) => {
+    window.addEventListener(evt, startAmbientLoops, { once: true, passive: true, capture: true });
   });
 
   audioBtn.addEventListener('click', (e) => {
@@ -73,19 +77,38 @@
     audioMuted = !audioMuted;
     localStorage.setItem('bp_sound_muted', audioMuted ? '1' : '0');
     if (audioMuted) {
+      bgmAudio.pause();
       engineAudio.pause();
     } else {
       audioUnlocked = true;
-      engineAudio.play().catch(() => {});
+      startAmbientLoops();
       playUiClick();
     }
     updateAudioBtn();
   });
 
-  // Attach crisp click SFX to every menu link, button, card & mockup
+  // Play crisp click SFX on EVERY link, menu, button & card (with brief delay for internal nav so sound finishes!)
   document.querySelectorAll('a, button, .card, .poster-card, .shot-card').forEach((el) => {
     if (el === audioBtn) return;
-    el.addEventListener('click', () => playUiClick());
+    el.addEventListener('click', (e) => {
+      playUiClick();
+      if (
+        el.tagName === 'A' &&
+        !audioMuted &&
+        el.target !== '_blank' &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.shiftKey
+      ) {
+        const href = el.getAttribute('href');
+        if (href && !href.startsWith('#') && !href.startsWith('mailto:')) {
+          e.preventDefault();
+          setTimeout(() => {
+            window.location.href = href;
+          }, 95);
+        }
+      }
+    });
   });
 
   // =========================================================
@@ -141,7 +164,55 @@
   }
 
   // =========================================================
-  // 3. BATTLEFIELD SKY DOGFIGHT CANVAS (2-3 Large Jets, Missiles, Bombs & Explosions)
+  // 3. CUSTOM FIGHTER JET CURSOR + EXHAUST FLAME TRAIL
+  // =========================================================
+  const cursorFlames = [];
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+  let cursorJet = null;
+  let curX = -100;
+  let curY = -100;
+  let curAngle = -0.35;
+
+  if (isFinePointer) {
+    document.body.classList.add('has-jet-cursor');
+    cursorJet = document.createElement('img');
+    cursorJet.src = 'assets/images/omega_valkyrie.png';
+    cursorJet.alt = '';
+    cursorJet.className = 'jet-cursor';
+    cursorJet.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cursorJet);
+
+    window.addEventListener('pointermove', (e) => {
+      const dx = e.clientX - curX;
+      const dy = e.clientY - curY;
+      if (Math.hypot(dx, dy) > 2.5 && curX > 0) {
+        curAngle = Math.atan2(dy, dx) + Math.PI / 2;
+        // Spawn glowing flame sparks at the jet tail behind cursor
+        for (let k = 0; k < 2; k++) {
+          cursorFlames.push({
+            x: e.clientX - Math.cos(curAngle - Math.PI / 2) * 14 + (Math.random() - 0.5) * 5,
+            y: e.clientY - Math.sin(curAngle - Math.PI / 2) * 14 + (Math.random() - 0.5) * 5,
+            vx: -Math.cos(curAngle - Math.PI / 2) * (1.2 + Math.random()) + (Math.random() - 0.5) * 0.6,
+            vy: -Math.sin(curAngle - Math.PI / 2) * (1.2 + Math.random()) + (Math.random() - 0.5) * 0.6,
+            r: 3.2 + Math.random() * 2.8,
+            life: 20,
+            color: Math.random() > 0.35 ? '#f97316' : '#22d3ee',
+          });
+        }
+      }
+      curX = e.clientX;
+      curY = e.clientY;
+      cursorJet.style.opacity = '1';
+      cursorJet.style.transform = `translate3d(${curX - 17}px, ${curY - 17}px, 0) rotate(${curAngle}rad)`;
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      if (cursorJet) cursorJet.style.opacity = '0';
+    });
+  }
+
+  // =========================================================
+  // 4. BATTLEFIELD SKY DOGFIGHT CANVAS (3 Large Jets, Missiles, Bombs & Explosions)
   // =========================================================
   const canvas = document.getElementById('bg-particles');
   if (!canvas) return;
@@ -177,7 +248,6 @@
     return img;
   });
 
-  // 3 Large Hero Jets actively dogfighting & firing homing missiles + bombs
   const fighters = [
     { x: (w || 1200) * 0.22, y: (h || 800) * 0.65, angle: -0.7, speed: 2.35, size: 78, imgIdx: 0, targetIdx: 1, trail: [], missileCd: 55, bombCd: 110, glow: '#22d3ee' },
     { x: (w || 1200) * 0.72, y: (h || 800) * 0.32, angle: 2.1, speed: 2.15, size: 72, imgIdx: 2, targetIdx: 0, trail: [], missileCd: 90, bombCd: 145, glow: '#fb7185' },
@@ -190,9 +260,9 @@
 
   function spawnExplosion(x, y, scale = 1.0) {
     const now = performance.now();
-    if (now - lastSfxMs > 650) {
+    if (now - lastSfxMs > 750) {
       lastSfxMs = now;
-      playOneShot('assets/audio/explosion.mp3', 0.11);
+      playOneShot('assets/audio/explosion.ogg', 0.12);
     }
     const sparks = Array.from({ length: 14 }, () => {
       const a = Math.random() * Math.PI * 2;
@@ -236,12 +306,30 @@
     ctx.clearRect(0, 0, w, h);
     drawPerspectiveGrid();
 
+    // Draw cursor jet exhaust flames
+    for (let i = cursorFlames.length - 1; i >= 0; i--) {
+      const cf = cursorFlames[i];
+      cf.x += cf.vx;
+      cf.y += cf.vy;
+      cf.life -= 1;
+      if (cf.life <= 0) {
+        cursorFlames.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = (cf.life / 20) * 0.78;
+      ctx.fillStyle = cf.color;
+      ctx.beginPath();
+      ctx.arc(cf.x, cf.y, cf.r * (cf.life / 20), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
     // Update & draw 3 dogfighting hero jets
     for (let idx = 0; idx < fighters.length; idx++) {
       const f = fighters[idx];
       const target = fighters[f.targetIdx];
 
-      // Smooth pursuit turn toward target + gentle wave dodge
       const desired = Math.atan2(target.y - f.y, target.x - f.x) + Math.sin(performance.now() * 0.001 + idx) * 0.35;
       let diff = desired - f.angle;
       while (diff > Math.PI) diff -= Math.PI * 2;
@@ -251,7 +339,6 @@
       f.x += Math.cos(f.angle) * f.speed;
       f.y += Math.sin(f.angle) * f.speed;
 
-      // Wrap smoothly inside padded viewport bounds
       const pad = 70;
       if (f.x < -pad) { f.x = w + pad; f.trail.length = 0; }
       if (f.x > w + pad) { f.x = -pad; f.trail.length = 0; }
@@ -261,7 +348,6 @@
       f.trail.push({ x: f.x, y: f.y });
       if (f.trail.length > 24) f.trail.shift();
 
-      // Glowing afterburner contrail
       if (f.trail.length > 2) {
         ctx.save();
         for (let t = 1; t < f.trail.length; t++) {
@@ -278,7 +364,7 @@
         ctx.restore();
       }
 
-      // Launch large glowing homing missile
+      // Launch glowing homing missile + soft youn-youn laser / missile cue
       f.missileCd -= 1;
       if (f.missileCd <= 0) {
         f.missileCd = 115 + Math.floor(Math.random() * 75);
@@ -292,13 +378,12 @@
           trail: [],
         });
         const now = performance.now();
-        if (now - lastSfxMs > 700) {
+        if (now - lastSfxMs > 850) {
           lastSfxMs = now;
-          playOneShot('assets/audio/missile_launch.mp3', 0.09);
+          playOneShot(Math.random() > 0.45 ? 'assets/audio/laser_youn.wav' : 'assets/audio/missile_launch.mp3', 0.065);
         }
       }
 
-      // Drop heavy air bomb
       f.bombCd -= 1;
       if (f.bombCd <= 0) {
         f.bombCd = 165 + Math.floor(Math.random() * 90);
@@ -311,13 +396,11 @@
         });
       }
 
-      // Draw large jet + thruster flare
       const img = jetImages[f.imgIdx];
       ctx.save();
       ctx.translate(f.x, f.y);
       ctx.rotate(f.angle + Math.PI / 2);
 
-      // Rear twin afterburner flames
       ctx.globalAlpha = 0.72;
       const flameLen = 14 + Math.random() * 8;
       const grad = ctx.createLinearGradient(0, f.size * 0.25, 0, f.size * 0.25 + flameLen);
@@ -337,7 +420,6 @@
       ctx.restore();
     }
 
-    // Update & draw Homing Missiles (bold rocket body + orange exhaust!)
     for (let i = missiles.length - 1; i >= 0; i--) {
       const m = missiles[i];
       const tgt = fighters[m.targetIdx];
@@ -355,7 +437,6 @@
       m.trail.push({ x: m.x, y: m.y });
       if (m.trail.length > 14) m.trail.shift();
 
-      // Smoke/fire trail
       if (m.trail.length > 1) {
         ctx.save();
         for (let k = 1; k < m.trail.length; k++) {
@@ -370,7 +451,6 @@
         ctx.restore();
       }
 
-      // Missile body + flame nose
       ctx.save();
       ctx.translate(m.x, m.y);
       ctx.rotate(m.angle);
@@ -396,7 +476,6 @@
       }
     }
 
-    // Update & draw Heavy Air Bombs
     for (let i = bombs.length - 1; i >= 0; i--) {
       const b = bombs[i];
       b.x += b.vx;
@@ -424,7 +503,6 @@
       }
     }
 
-    // Update & draw Fireball Explosions
     for (let i = explosions.length - 1; i >= 0; i--) {
       const ex = explosions[i];
       ex.life -= 1;
