@@ -1,13 +1,13 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#060a14" />
   <meta name="google-site-verification" content="SlPOwJhC5i1pMKVn1ZUrVQoyG_bZiVAW_iB6VBr-Oc0" />
-  <title>AI Systems & 3D ARCore Roadmap â€” Brick Pilot</title>
-  <meta name="description" content="Discover upcoming offline AI Squadron Tactics, AI ATC Copilot, and Android 3D ARCore Hangar & Holo-Battlefield modes coming to Brick Pilot." />
-  <meta name="keywords" content="Brick Pilot AI features, ARCore 3D fighter hangar, offline AI difficulty balancing" />
+  <title>AI Systems & 3D ARCore Architecture — Brick Pilot</title>
+  <meta name="description" content="Deep dive into how upcoming Offline Squadron AI, AI Air Traffic Control, and Android 3D ARCore Hangar & Holo-Battlefield systems will be implemented in Brick Pilot." />
+  <meta name="keywords" content="Brick Pilot AI logic, ARCore 3D fighter hangar, offline edge AI gaming" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="author" content="FlutterFever" />
   <link rel="canonical" href="https://coderbaba0.github.io/brickpilot/upcoming.html" />
@@ -17,28 +17,28 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Brick Pilot: Sky Arcade" />
-  <meta property="og:title" content="AI Systems & 3D ARCore Roadmap â€” Brick Pilot" />
-  <meta property="og:description" content="Discover upcoming offline AI Squadron Tactics, AI ATC Copilot, and Android 3D ARCore Hangar & Holo-Battlefield modes coming to Brick Pilot." />
+  <meta property="og:title" content="AI Systems & 3D ARCore Architecture — Brick Pilot" />
+  <meta property="og:description" content="Deep dive into how upcoming Offline Squadron AI, AI Air Traffic Control, and Android 3D ARCore Hangar & Holo-Battlefield systems will be implemented in Brick Pilot." />
   <meta property="og:url" content="https://coderbaba0.github.io/brickpilot/upcoming.html" />
   <meta property="og:image" content="https://coderbaba0.github.io/brickpilot/assets/images/06_studio_screen.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AI Systems & 3D ARCore Roadmap â€” Brick Pilot" />
-  <meta name="twitter:description" content="Discover upcoming offline AI Squadron Tactics, AI ATC Copilot, and Android 3D ARCore Hangar & Holo-Battlefield modes coming to Brick Pilot." />
+  <meta name="twitter:title" content="AI Systems & 3D ARCore Architecture — Brick Pilot" />
+  <meta name="twitter:description" content="Deep dive into how upcoming Offline Squadron AI, AI Air Traffic Control, and Android 3D ARCore Hangar & Holo-Battlefield systems will be implemented in Brick Pilot." />
   <meta name="twitter:image" content="https://coderbaba0.github.io/brickpilot/assets/images/06_studio_screen.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=2" />
-  <script src="assets/site.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=3" />
+  <script src="assets/site.js?v=3" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Brick Pilot Home", "item": "https://coderbaba0.github.io/brickpilot/" },
-      { "@type": "ListItem", "position": 2, "name": "AI Systems & 3D ARCore Roadmap", "item": "https://coderbaba0.github.io/brickpilot/upcoming.html" }
+      { "@type": "ListItem", "position": 2, "name": "AI Systems & 3D ARCore Architecture", "item": "https://coderbaba0.github.io/brickpilot/upcoming.html" }
     ]
   }
   </script>
@@ -74,28 +74,76 @@
   <main id="main">
     <section class="hero hero-cinema">
       <div class="container">
-        <p class="eyebrow">Next-Gen Engineering Roadmap</p>
-        <h1>Upcoming <span class="grad-text">AI &amp; 3D ARCore</span> Features</h1>
-        <p class="lead">Built to keep Brick Pilot 100% offline-safe while unlocking adaptive edge intelligence and real-world Android Augmented Reality.</p>
+        <p class="eyebrow">Next-Gen Engineering Blueprint</p>
+        <h1>How <span class="grad-text">AI &amp; 3D ARCore</span> Will Work</h1>
+        <p class="lead">Designed from the ground up to preserve 100% offline privacy while bringing adaptive tactical AI and real-world Android Augmented Reality to Brick Pilot.</p>
+        <div class="btn-row">
+          <a class="play-badge-link" href="https://play.google.com/store/apps/details?id=com.flutterfever.brick_pilot" target="_blank" rel="noopener noreferrer" aria-label="Get Brick Pilot on Google Play">
+            <img src="assets/images/google-play-badge.svg" alt="Get it on Google Play" />
+          </a>
+        </div>
       </div>
     </section>
     <section class="section">
-      <div class="container grid-2">
-        <div class="card">
-          <h3>Adaptive Squadron AI (PilotAiDirector)</h3>
-          <p style="color:var(--muted);">Behavior-tree and utility-scored enemy wingmen that read player dodge vectors, weapon mode (Wide vs Focused), and shield timers to coordinate dynamic pincer dives and Guard coverage.</p>
+      <div class="container">
+        <p class="eyebrow">On-Device AI Architecture</p>
+        <h2>4 Upcoming AI Subsystems</h2>
+        <div class="grid-2" style="margin-top:18px;">
+          <div class="card">
+            <h3>1. Adaptive Squadron AI (<code>PilotAiDirector</code>)</h3>
+            <p style="color:var(--muted);"><strong>Logic:</strong> Tracks a sliding 4-second window of player X/Y dodge bias, active weapon (Wide vs Focused), and Shield cooldowns. Utility scoring dynamically rotates Royal Guards (<code>Trishul</code> / <code>Garud</code>) to flank open lanes instead of fixed scripted paths.</p>
+          </div>
+          <div class="card">
+            <h3>2. Offline Edge Dynamic Difficulty (DDA)</h3>
+            <p style="color:var(--muted);"><strong>Logic:</strong> Lightweight deterministic heuristic curve running locally at 60Hz scales enemy volley density and repair pod drop probability based on hull integrity and graze streaks &mdash; zero cloud latency or tracking.</p>
+          </div>
+          <div class="card">
+            <h3>3. AI Air Traffic Control (ATC) Tower</h3>
+            <p style="color:var(--muted);"><strong>Logic:</strong> State-driven procedural dispatches evaluate active convective storm altitude bands, oncoming air traffic separation, and ILS glide alignment to generate authentic real-time flight deck callouts.</p>
+          </div>
+          <div class="card">
+            <h3>4. Post-Sortie Telemetry Combat Coach</h3>
+            <p style="color:var(--muted);"><strong>Logic:</strong> Inspects hit attribution (seeker missiles vs ground flak vs pier collisions) after each sortie and recommends optimal Hangar Studio upgrades like Viper Missiles or Shield Core levels.</p>
+          </div>
         </div>
-        <div class="card">
-          <h3>Offline Edge AI Difficulty &amp; Debrief Coach</h3>
-          <p style="color:var(--muted);">Zero-telemetry dynamic pacing adjusts barrage cadence and repair orb timing in real time, paired with smart post-sortie Hangar upgrade recommendations.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <p class="eyebrow">Android 3D ARCore Pipeline</p>
+        <h2>Real-World Augmented Reality Hangar &amp; Arena</h2>
+        <div class="grid-2" style="margin-top:18px;">
+          <div class="card">
+            <h3>1. ARCore Plane Detection &amp; Optional Manifest</h3>
+            <p style="color:var(--muted);">Uses Google ARCore SDK over a Kotlin PlatformView bridge with <code>android.hardware.camera.ar</code> marked <code>required="false"</code> so non-AR phones stay fully compatible on Google Play.</p>
+          </div>
+          <div class="card">
+            <h3>2. Live 3D glTF / GLB Hangar Showcase</h3>
+            <p style="color:var(--muted);">Anchor full 3D models of Ion Falcon, Apex Draco &amp; Omega Valkyrie onto your desk or floor with ARCore Environmental HDR lighting, live livery swaps, thruster particles, and 360&deg; walk-around photos.</p>
+          </div>
+          <div class="card">
+            <h3>3. AR Table-Top Holo-Battlefield</h3>
+            <p style="color:var(--muted);">Run an ARCore <code>HitResult</code> raycast onto a table surface to project a 3D Volcanic Dreadnought boss arena where you physically lean around enemy formations while steering via HUD controls.</p>
+          </div>
+          <div class="card">
+            <h3>4. AR 6DoF Spatial Cockpit Parallax</h3>
+            <p style="color:var(--muted);">Samples ARCore <code>Frame.camera.pose</code> 6DoF orientation deltas to drive ultra-responsive cockpit reticle parallax and optional real-sky camera backdrop immersion.</p>
+          </div>
         </div>
-        <div class="card">
-          <h3>AI Air Traffic Control (ATC) Tower</h3>
-          <p style="color:var(--muted);">Context-aware procedural tower dispatches during Passenger Airliner storms, altitude climbs, and ILS glide-slope landings.</p>
-        </div>
-        <div class="card">
-          <h3>3D ARCore Hangar &amp; Holo-Dogfight</h3>
-          <p style="color:var(--muted);">Optional Google ARCore SDK (<code>android.hardware.camera.ar</code>, required=false) placing full glTF/GLB jets on your desk with HDR lighting, livery swaps, tabletop 3D boss arenas, and 6DoF cockpit head-tracking.</p>
+      </div>
+    </section>    <section class="section" style="padding-top:18px;">
+      <div class="container">
+        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; padding:26px; border-color:rgba(34,211,238,0.42);">
+          <div style="max-width:620px;">
+            <p class="eyebrow" style="margin-bottom:6px;">Ready For Takeoff</p>
+            <h2 style="margin:0 0 8px;">Fly Brick Pilot on Android</h2>
+            <p style="color:var(--muted); margin:0;">100% offline retro-to-3D aerial combat, Volcanic Boss Rush & Passenger Airliner missions with zero ads.</p>
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <a class="play-badge-link" href="https://play.google.com/store/apps/details?id=com.flutterfever.brick_pilot" target="_blank" rel="noopener noreferrer" aria-label="Get Brick Pilot on Google Play">
+              <img src="assets/images/google-play-badge.svg" alt="Get it on Google Play" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -110,7 +158,7 @@
           </a>
           <p style="color:var(--muted); font-size:0.9rem; margin-top:12px;">
             Brick Pilot: Sky Arcade by <strong><a href="https://flutterfever.com" target="_blank" rel="noopener noreferrer" style="color:var(--venom); text-decoration:underline;">FlutterFever</a></strong>.<br />
-            100% offline retro-to-3D aerial shooter &amp; airliner flight sim (<code>com.flutterfever.brick_pilot</code>).
+            100% offline retro-to-3D aerial shooter &amp; commercial flight simulator for Android.
           </p>
         </div>
         <div class="footer-col">
@@ -118,21 +166,21 @@
           <a href="index.html">Overview</a>
           <a href="worlds.html">7 Worlds &amp; 56 Levels</a>
           <a href="modes.html">4 Flight Modes</a>
-          <a href="aircraft.html">7 Fighters &amp; Airliners</a>
+          <a href="aircraft.html">Missiles, Fleet &amp; Pilots</a>
           <a href="screenshots.html">Screenshot Gallery</a>
         </div>
         <div class="footer-col">
-          <h4>Deep Dives</h4>
+          <h4>Game Guides</h4>
           <a href="boss-rush.html">Volcanic Boss Rush</a>
           <a href="passenger-mode.html">Passenger Airliner Mode</a>
           <a href="classic-1997-lcd.html">Classic 9999 Brick LCD</a>
-          <a href="upcoming.html">AI &amp; 3D ARCore Roadmap</a>
+          <a href="upcoming.html">AI &amp; 3D ARCore Logic</a>
           <a href="download.html">Android Release Specs</a>
         </div>
         <div class="footer-col">
-          <h4>Studio &amp; Network</h4>
-          <a href="https://play.google.com/store/apps/details?id=com.flutterfever.brick_pilot" target="_blank" rel="noopener noreferrer">Open on Google Play</a>
-          <a href="https://coderbaba0.github.io/retrosnake/" target="_blank" rel="noopener noreferrer">Play Retro Snake</a>
+          <h4>More Games &amp; Studio</h4>
+          <a href="https://play.google.com/store/apps/details?id=com.flutterfever.brick_pilot" target="_blank" rel="noopener noreferrer">Get Brick Pilot on Play Store</a>
+          <a href="https://coderbaba0.github.io/retrosnake/" target="_blank" rel="noopener noreferrer">Retro Snake: Serpent Odyssey</a>
           <a href="https://flutterfever.com" target="_blank" rel="noopener noreferrer">FlutterFever.com</a>
           <a href="faq.html">Player FAQ</a>
           <a href="privacy.html">Privacy Policy</a>
@@ -141,7 +189,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Brick Pilot &middot; <a href="https://flutterfever.com" target="_blank" rel="noopener noreferrer" style="color:var(--text);">FlutterFever.com</a> &middot; <a href="https://coderbaba0.github.io/retrosnake/" target="_blank" rel="noopener noreferrer" style="color:var(--venom);">Retro Snake</a></span>
+        <span>Brick Pilot &middot; <a href="https://flutterfever.com" target="_blank" rel="noopener noreferrer" style="color:var(--text);">FlutterFever.com</a> &middot; Also Play <a href="https://coderbaba0.github.io/retrosnake/" target="_blank" rel="noopener noreferrer" style="color:var(--venom); font-weight:700;">Retro Snake</a></span>
         <span>Offline Arcade &middot; Zero Ads &middot; Zero Data Collection</span>
       </div>
     </div>

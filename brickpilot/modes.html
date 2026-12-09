@@ -1,13 +1,13 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#060a14" />
   <meta name="google-site-verification" content="SlPOwJhC5i1pMKVn1ZUrVQoyG_bZiVAW_iB6VBr-Oc0" />
-  <title>4 Flight Modes & Controls â€” Brick Pilot</title>
+  <title>4 Flight Modes, Hull Lives & Controls — Brick Pilot</title>
   <meta name="description" content="Compare Retro LCD, Modern 3D Arcade, Endless Volcanic Boss Rush, and Commercial Passenger Airliner modes plus Touch, Gyro Tilt, and Hybrid controls." />
-  <meta name="keywords" content="Brick Pilot modes, gyro tilt airplane game, touch drag flight controls, offline arcade" />
+  <meta name="keywords" content="Brick Pilot modes, gyro tilt airplane game, touch drag flight controls, hull lives" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="author" content="FlutterFever" />
   <link rel="canonical" href="https://coderbaba0.github.io/brickpilot/modes.html" />
@@ -17,28 +17,28 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Brick Pilot: Sky Arcade" />
-  <meta property="og:title" content="4 Flight Modes & Controls â€” Brick Pilot" />
+  <meta property="og:title" content="4 Flight Modes, Hull Lives & Controls — Brick Pilot" />
   <meta property="og:description" content="Compare Retro LCD, Modern 3D Arcade, Endless Volcanic Boss Rush, and Commercial Passenger Airliner modes plus Touch, Gyro Tilt, and Hybrid controls." />
   <meta property="og:url" content="https://coderbaba0.github.io/brickpilot/modes.html" />
   <meta property="og:image" content="https://coderbaba0.github.io/brickpilot/assets/images/05_home_screen.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="4 Flight Modes & Controls â€” Brick Pilot" />
+  <meta name="twitter:title" content="4 Flight Modes, Hull Lives & Controls — Brick Pilot" />
   <meta name="twitter:description" content="Compare Retro LCD, Modern 3D Arcade, Endless Volcanic Boss Rush, and Commercial Passenger Airliner modes plus Touch, Gyro Tilt, and Hybrid controls." />
   <meta name="twitter:image" content="https://coderbaba0.github.io/brickpilot/assets/images/05_home_screen.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=2" />
-  <script src="assets/site.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=3" />
+  <script src="assets/site.js?v=3" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Brick Pilot Home", "item": "https://coderbaba0.github.io/brickpilot/" },
-      { "@type": "ListItem", "position": 2, "name": "4 Flight Modes & Controls", "item": "https://coderbaba0.github.io/brickpilot/modes.html" }
+      { "@type": "ListItem", "position": 2, "name": "4 Flight Modes, Hull Lives & Controls", "item": "https://coderbaba0.github.io/brickpilot/modes.html" }
     ]
   }
   </script>
@@ -77,7 +77,12 @@
         <div>
           <p class="eyebrow">Command Deck &amp; Steering</p>
           <h1>4 Flight Modes &amp; <span class="grad-text">3 Steering Systems</span></h1>
-          <p class="lead">Switch between Touch Free-XY Drag, calibrated Accelerometer Gyro Tilt, or Hybrid steering anytime inside Settings.</p>
+          <p class="lead">Switch between Touch Free-XY Drag, calibrated Accelerometer Gyro Tilt, or Hybrid steering anytime inside Settings, with live Day/Night sky switching mid-sortie.</p>
+          <div class="btn-row">
+            <a class="play-badge-link" href="https://play.google.com/store/apps/details?id=com.flutterfever.brick_pilot" target="_blank" rel="noopener noreferrer" aria-label="Get Brick Pilot on Google Play">
+              <img src="assets/images/google-play-badge.svg" alt="Get it on Google Play" />
+            </a>
+          </div>
         </div>
         <div class="shot-card phone-frame" data-lightbox="assets/images/05_home_screen.png" data-title="Brick Pilot Home Deck">
           <img src="assets/images/05_home_screen.png" alt="Brick Pilot Home flight mode selector" />
@@ -86,9 +91,27 @@
     </section>
     <section class="section">
       <div class="container grid-3">
-        <div class="card"><h3>Touch Free-XY Drag</h3><p style="color:var(--muted);">Zero-latency 1:1 finger drag with adjustable sensitivity (0.80x&ndash;1.60x) and ergonomic combat HUD placement.</p></div>
-        <div class="card"><h3>Gyro Tilt Steering</h3><p style="color:var(--muted);">Native Android accelerometer streaming over Kotlin EventChannel with customizable neutral calibration and optional Y-pitch tilt.</p></div>
-        <div class="card"><h3>Day / Night Switch</h3><p style="color:var(--muted);">Toggle sunlit coastal skies or dramatic night-ops lighting mid-flight in Modern &amp; Boss Rush sorties.</p></div>
+        <div class="card"><h3>Touch Free-XY Drag</h3><p style="color:var(--muted);">Zero-latency 1:1 finger drag with adjustable sensitivity (0.80x&ndash;1.60x) and swappable Left/Right combat HUD placement.</p></div>
+        <div class="card"><h3>Gyro Tilt &amp; Hybrid</h3><p style="color:var(--muted);">Native Android accelerometer streaming with one-tap Neutral Calibration, deadzone smoothing, and optional Y-pitch tilt.</p></div>
+        <div class="card"><h3>Day / Night Sky Toggle</h3><p style="color:var(--muted);">Tap the top-right Sun/Moon pill anytime in Modern &amp; Boss Rush flights to smoothly cross-fade between Day and Night lighting.</p></div>
+        <div class="card"><h3>Balanced Hull Lives</h3><p style="color:var(--muted);">Retro LCD (Lv 01&ndash;08) &amp; Passenger Airliners run with 3 Hull Hearts; Modern 3D (Lv 09&ndash;56) &amp; Boss Rush give 5 Hull Hearts.</p></div>
+        <div class="card"><h3>Shield Pulse &amp; Barrel Roll</h3><p style="color:var(--muted);">Trigger energy Shields to clear dense bullet walls or perform 3D Barrel Rolls to shake red thermal IR seeker missiles.</p></div>
+        <div class="card"><h3>Native GameMode &amp; Haptics</h3><p style="color:var(--muted);">Integrates Android GameMode performance scheduling, AudioFocus management, SoundPool low-latency SFX, and patterned vibrations.</p></div>
+      </div>
+    </section>    <section class="section" style="padding-top:18px;">
+      <div class="container">
+        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; padding:26px; border-color:rgba(34,211,238,0.42);">
+          <div style="max-width:620px;">
+            <p class="eyebrow" style="margin-bottom:6px;">Ready For Takeoff</p>
+            <h2 style="margin:0 0 8px;">Fly Brick Pilot on Android</h2>
+            <p style="color:var(--muted); margin:0;">100% offline retro-to-3D aerial combat, Volcanic Boss Rush & Passenger Airliner missions with zero ads.</p>
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <a class="play-badge-link" href="https://play.google.com/store/apps/details?id=com.flutterfever.brick_pilot" target="_blank" rel="noopener noreferrer" aria-label="Get Brick Pilot on Google Play">
+              <img src="assets/images/google-play-badge.svg" alt="Get it on Google Play" />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -102,7 +125,7 @@
           </a>
           <p style="color:var(--muted); font-size:0.9rem; margin-top:12px;">
             Brick Pilot: Sky Arcade by <strong><a href="https://flutterfever.com" target="_blank" rel="noopener noreferrer" style="color:var(--venom); text-decoration:underline;">FlutterFever</a></strong>.<br />
-            100% offline retro-to-3D aerial shooter &amp; airliner flight sim (<code>com.flutterfever.brick_pilot</code>).
+            100% offline retro-to-3D aerial shooter &amp; commercial flight simulator for Android.
           </p>
         </div>
         <div class="footer-col">
@@ -110,21 +133,21 @@
           <a href="index.html">Overview</a>
           <a href="worlds.html">7 Worlds &amp; 56 Levels</a>
           <a href="modes.html">4 Flight Modes</a>
-          <a href="aircraft.html">7 Fighters &amp; Airliners</a>
+          <a href="aircraft.html">Missiles, Fleet &amp; Pilots</a>
           <a href="screenshots.html">Screenshot Gallery</a>
         </div>
         <div class="footer-col">
-          <h4>Deep Dives</h4>
+          <h4>Game Guides</h4>
           <a href="boss-rush.html">Volcanic Boss Rush</a>
           <a href="passenger-mode.html">Passenger Airliner Mode</a>
           <a href="classic-1997-lcd.html">Classic 9999 Brick LCD</a>
-          <a href="upcoming.html">AI &amp; 3D ARCore Roadmap</a>
+          <a href="upcoming.html">AI &amp; 3D ARCore Logic</a>
           <a href="download.html">Android Release Specs</a>
         </div>
         <div class="footer-col">
-          <h4>Studio &amp; Network</h4>
-          <a href="https://play.google.com/store/apps/details?id=com.flutterfever.brick_pilot" target="_blank" rel="noopener noreferrer">Open on Google Play</a>
-          <a href="https://coderbaba0.github.io/retrosnake/" target="_blank" rel="noopener noreferrer">Play Retro Snake</a>
+          <h4>More Games &amp; Studio</h4>
+          <a href="https://play.google.com/store/apps/details?id=com.flutterfever.brick_pilot" target="_blank" rel="noopener noreferrer">Get Brick Pilot on Play Store</a>
+          <a href="https://coderbaba0.github.io/retrosnake/" target="_blank" rel="noopener noreferrer">Retro Snake: Serpent Odyssey</a>
           <a href="https://flutterfever.com" target="_blank" rel="noopener noreferrer">FlutterFever.com</a>
           <a href="faq.html">Player FAQ</a>
           <a href="privacy.html">Privacy Policy</a>
@@ -133,7 +156,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Brick Pilot &middot; <a href="https://flutterfever.com" target="_blank" rel="noopener noreferrer" style="color:var(--text);">FlutterFever.com</a> &middot; <a href="https://coderbaba0.github.io/retrosnake/" target="_blank" rel="noopener noreferrer" style="color:var(--venom);">Retro Snake</a></span>
+        <span>Brick Pilot &middot; <a href="https://flutterfever.com" target="_blank" rel="noopener noreferrer" style="color:var(--text);">FlutterFever.com</a> &middot; Also Play <a href="https://coderbaba0.github.io/retrosnake/" target="_blank" rel="noopener noreferrer" style="color:var(--venom); font-weight:700;">Retro Snake</a></span>
         <span>Offline Arcade &middot; Zero Ads &middot; Zero Data Collection</span>
       </div>
     </div>
