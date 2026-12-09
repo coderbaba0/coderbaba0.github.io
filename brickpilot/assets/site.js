@@ -399,14 +399,18 @@
     drawPerspectiveGrid();
 
     // Smoothly interpolate SVG jet cursor transform inside rAF for zero-jank 60/120fps motion
+    // On link hover, align nose tip onto cursor hotspot in classic pointer-arrow direction (-0.48 rad)
     if (cursorJet && curX > 0) {
-      renderX += (curX - renderX) * 0.45;
-      renderY += (curY - renderY) * 0.45;
-      let aDiff = curAngle - renderAngle;
+      const targetAngle = isHoveringLink ? -0.48 : curAngle;
+      const targetX = isHoveringLink ? curX + 6.5 : curX;
+      const targetY = isHoveringLink ? curY + 12.4 : curY;
+      renderX += (targetX - renderX) * 0.55;
+      renderY += (targetY - renderY) * 0.55;
+      let aDiff = targetAngle - renderAngle;
       while (aDiff > Math.PI) aDiff -= Math.PI * 2;
       while (aDiff < -Math.PI) aDiff += Math.PI * 2;
-      renderAngle += aDiff * 0.28;
-      const hoverScale = isHoveringLink ? 1.12 : 1;
+      renderAngle += aDiff * 0.34;
+      const hoverScale = isHoveringLink ? 1.08 : 1;
       cursorJet.style.transform = `translate3d(${renderX - 16}px, ${renderY - 16}px, 0) rotate(${renderAngle}rad) scale(${hoverScale})`;
     }
 
