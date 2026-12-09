@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://coderbaba0.github.io/sitemap.xml
 Sitemap: https://coderbaba0.github.io/nearmitra/sitemap.xml
+Sitemap: https://coderbaba0.github.io/brickpilot/sitemap.xml
